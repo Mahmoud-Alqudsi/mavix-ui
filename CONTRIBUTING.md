@@ -1,8 +1,8 @@
 # Contributing to Blade UI
 
-Contributions are welcome, including bug fixes, accessibility improvements, new components, and documentation updates.
+Thank you for your interest in contributing! Contributions are welcome, including bug fixes, accessibility improvements, new components, and documentation updates.
 
-## Development setup
+## Local setup
 
 ```bash
 git clone https://github.com/Mahmoud-Alqudsi/blade-ui.git
@@ -11,38 +11,48 @@ composer install
 composer test
 ```
 
-## Component guidelines
+## Component authoring guidelines
 
-- Keep each component self-contained under `resources/components/ui` or `resources/components/forms`.
-- Start each component file with an English comment describing its props, slots, and a usage example.
-- Declare component props with `@props`, keep PHP logic in an `@php` block, and then render the markup.
-- Use logical Tailwind utilities such as `ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`, and `text-start` so layouts work in both LTR and RTL. Avoid physical left/right spacing and alignment utilities when a logical utility is available.
-- Provide appropriate `dark:` styles for colors and surfaces.
-- Keep accessibility in mind: use suitable ARIA attributes, visible keyboard focus styles, and `motion-reduce:` variants where animation is involved. Prefer `focus-visible:outline-hidden` over `outline-none`.
-- Keep Tailwind class names statically detectable. Do not construct class names dynamically; use complete class strings in a `match()` expression instead.
-- Merge consumer attributes and classes with `$attributes->merge([...])` or `$attributes->class([...])`.
-- Use JavaScript only for interactions that need it, and follow the existing Alpine.js patterns.
+- Keep each component in a single self-contained file under `resources/components/{ui,forms}`, starting with an English Blade comment documenting its **props**, **slots**, and **usage examples**.
+- Place `@props` first, followed by an `@php` block for logic, and then the HTML markup.
+- **RTL support:** Use logical Tailwind utilities only (`ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`, `text-start`) and avoid physical utilities (`pl-*`, `pr-*`, `ml-*`, `mr-*`, `left-*`, `right-*`). Use `rtl:` modifiers when directional transforms or icons need mirroring.
+- **Dark mode:** Every color or surface utility should include an appropriate `dark:` counterpart.
+- **Accessibility:** Include proper ARIA roles and attributes, `focus-visible:ring-*` keyboard focus indicators, and `motion-reduce:` variants for animations. Use `focus-visible:outline-hidden` instead of `outline-none`.
+- **Static Tailwind class names:** Never construct Tailwind class names dynamically (e.g. `bg-{$color}-500`); write full class strings inside a `match()` expression so Tailwind can scan them.
+- **Class merging:** Merge classes using `$attributes->twClass([...])` rather than `->class([...])`. It behaves like `class` by default and resolves caller class conflicts when `stamat/tailwind-merge-php` is installed (enforced by `ConventionsTest`).
+- **Internal component references:** Reference sibling package components via the private internal namespace (`<x-blade-ui::ui.icon>`, `<x-blade-ui::forms.label>`) rather than public tags (`<x-ui.icon>`). Keep usage examples inside `{{-- --}}` comments in the default public syntax.
+- **Unique file names:** Component file names must be unique across `ui/`, `forms/`, and `layouts/` so flat prefixed tags (`<x-bui::button>`) never collide.
+- Rely on JavaScript (Alpine.js) only where interactive behavior requires it.
+- **No hard-coded UI strings:** Every user-facing or screen-reader default string must come from `lang/*/messages.php` via `__('blade-ui::messages.key')`. Default the prop to `null` in `@props` and resolve it with `$prop ??= __('blade-ui::messages.key')` in the `@php` block. Add new keys to both `lang/ar/messages.php` and `lang/en/messages.php` (verified by `LocalizationTest`).
 
 ## Tests
 
-Add Pest coverage under `tests/Feature/Components` for new component behavior. Cover relevant default output, variants, accessibility attributes, and edge cases. Run the full suite before opening a pull request:
+Every new component or behavior should have Pest test coverage under `tests/Feature/Components` covering default classes, variants, ARIA attributes, and edge cases. Run `composer test` before opening a pull request.
 
-```bash
-composer test
-```
+## Browser tests
+
+Any interactive component (using Alpine.js) requires:
+1. A fixture page in `tests/Feature/Browser/FixturesTest.php`
+2. A Playwright spec (`*.spec.js`) in `tests/Browser` covering keyboard interaction, ARIA state, and RTL behavior
+3. An accessibility scenario in `tests/Browser/a11y.spec.js`
+
+Run the browser suite with `npm run browser`. Whenever you change component colors, verify contrast with `npm run audit:contrast`.
 
 ## Pull requests
 
-1. Create a focused branch from `main`, using a descriptive name such as `feat/rating` or `fix/modal-focus`.
-2. Keep the pull request focused and explain the problem or motivation, not only the implementation details.
-3. Update `CHANGELOG.md` and the component's inline documentation. Update `README.md` when adding a component or changing setup and usage.
-4. Confirm that the CI checks pass.
+1. Create a branch from `main` with a clear name (such as `feat/rating` or `fix/modal-focus`).
+2. Keep pull requests focused and explain **why** the change is needed, not just what changed.
+3. Update `CHANGELOG.md` and the component's header documentation (and `README.md` if adding a new component).
+4. Ensure all CI checks pass.
 
-## Releases
+## Releases (for maintainers)
 
-Releases follow [Semantic Versioning](https://semver.org/). Maintainers should update `CHANGELOG.md`, create a version tag, and push it:
+We follow [Semantic Versioning](https://semver.org/):
 
 ```bash
+# Update CHANGELOG.md, then:
 git tag v1.1.0
 git push origin main --tags
 ```
+
+Packagist picks up new tags automatically via the repository webhook.

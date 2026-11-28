@@ -4,19 +4,21 @@
 [![Packagist](https://img.shields.io/packagist/v/mahmoud-alqudsi/blade-ui.svg)](https://packagist.org/packages/mahmoud-alqudsi/blade-ui)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> A collection of production-ready Blade components for Laravel 13, built with Tailwind CSS v4 and Alpine.js. Blade UI includes RTL and dark mode support, accessible markup, and components that work with Livewire.
+> A collection of production-ready Blade components for Laravel 13, built with Tailwind CSS v4 and Alpine.js. Blade UI includes RTL and dark mode support, accessible markup, localization, and components that work with Livewire.
 
-- 26 UI components, 11 form components, and a guest page layout
-- Components are available immediately after installation; publishing files is optional
-- An Artisan command connects the package stylesheet to your application
-- Pest tests run with Orchestra Testbench
+- **26 UI components in `ui/`**, **11 form components in `forms/`**, and a `layouts/guest` layout
+- Components work immediately after installation without publishing any files
+- `blade-ui:install` wires the package stylesheet into your CSS entry point
+- Built-in Arabic (`ar`) and English (`en`) translations, configurable component prefix, and optional Tailwind v4 class conflict merging
+- Optional publishing for components, configuration, translations, and views
+- Tested with Pest (Orchestra Testbench), Playwright, and axe-core
 
 ## Requirements
 
-- PHP 8.3 through 8.x
+- PHP 8.3 through 8.5
 - Laravel 13
-- Tailwind CSS 4 with `@tailwindcss/vite`
-- Alpine.js 3 and `@alpinejs/focus`
+- Tailwind CSS 4 (`@tailwindcss/vite`)
+- Alpine.js 3 with `@alpinejs/focus`
 
 ## Installation
 
@@ -27,14 +29,14 @@ composer require mahmoud-alqudsi/blade-ui
 php artisan blade-ui:install
 ```
 
-The command adds the package stylesheet import after `@import "tailwindcss";` in `resources/css/app.css`. It also checks `package.json` and prints an install command if required npm packages are missing. The dependencies are:
+The command adds the package stylesheet import after `@import "tailwindcss";` in `resources/css/app.css`. It also checks `package.json` and prints an install command if required npm packages are missing:
 
 ```bash
 npm install -D tailwindcss @tailwindcss/vite
 npm install alpinejs @alpinejs/focus
 ```
 
-Register Alpine's Focus plugin in `resources/js/app.js` before starting Alpine:
+Register Alpine's Focus plugin in `resources/js/app.js` before calling `Alpine.start()` (required for focus trapping in modals and drawers and keyboard navigation in menus):
 
 ```js
 import Alpine from 'alpinejs';
@@ -45,27 +47,11 @@ window.Alpine = Alpine;
 Alpine.start();
 ```
 
-The Focus plugin enables focus management in interactive components such as dialogs, drawers, and menus. If Livewire starts Alpine for your application, do not call `Alpine.start()` again. Register the plugin during Alpine's initialization instead:
+> **Livewire:** Livewire loads and starts Alpine automatically, so do not call `Alpine.start()` a second time. Register the plugin inside `document.addEventListener('alpine:init', () => window.Alpine.plugin(focus))`.
 
-```js
-import focus from '@alpinejs/focus';
-
-document.addEventListener('alpine:init', () => {
-    window.Alpine.plugin(focus);
-});
-```
-
-Build your frontend assets with your application's usual Vite command, for example:
-
-```bash
-npm run dev
-```
-
-In the local environment, the component demo is available at `/components-demo` by default.
+Build or serve your frontend assets with `npm run dev`. In the local environment, the live component showcase is available at `/components-demo`.
 
 ## Usage
-
-Components use Laravel's anonymous Blade component syntax:
 
 ```blade
 <x-ui.button variant="danger" size="sm">Delete</x-ui.button>
@@ -84,46 +70,156 @@ Components use Laravel's anonymous Blade component syntax:
 <x-ui.button x-on:click="$dispatch('open-modal-confirm')">Open dialog</x-ui.button>
 ```
 
-Component props, slots, and examples are documented in English comments at the top of each file under `resources/components`.
+Component props, slots, and usage examples are documented in the header comments at the top of each file under `resources/components`.
 
 | Directory | Components |
 |---|---|
-| `ui/` | `accordion`, `accordion-item`, `alert`, `avatar`, `badge`, `breadcrumb`, `button`, `card`, `dropdown`, `dropdown-item`, `drawer`, `empty-state`, `icon`, `modal`, `pagination`, `progress`, `skeleton`, `spinner`, `stat-card`, `steps`, `tab-panel`, `table`, `tabs`, `theme-toggle`, `toast`, `tooltip` |
-| `forms/` | `checkbox`, `combobox`, `date-picker`, `file`, `input`, `label`, `password`, `radio`, `select`, `switch`, `textarea` |
+| `ui/` | `spinner` `icon` `button` `badge` `alert` `avatar` `card` `dropdown` `dropdown-item` `modal` `drawer` `tabs` `tab-panel` `accordion` `accordion-item` `tooltip` `toast` `breadcrumb` `table` `pagination` `progress` `skeleton` `empty-state` `stat-card` `steps` `theme-toggle` |
+| `forms/` | `label` `input` `password` `select` `textarea` `checkbox` `radio` `switch` `file` `combobox` `date-picker` |
 | `layouts/` | `guest` |
+
+## Localization (i18n)
+
+All default UI labels ("Close", "Previous", "Today", etc.) come from the package translation files and follow `app()->getLocale()`. **Arabic (`ar`) and English (`en`)** are included out of the box, and any other locale falls back to `config('app.fallback_locale')`.
+
+```bash
+php artisan vendor:publish --tag=blade-ui-lang   # -> lang/vendor/blade-ui
+```
+
+To add a new language, create `lang/vendor/blade-ui/fr/messages.php` (copy the `en` file and translate its values), or edit existing labels. To override a label for a single component instance, pass the corresponding prop directly:
+
+```blade
+<x-ui.modal name="m" close-label="Dismiss">…</x-ui.modal>
+```
+
+> Note: The `/components-demo` showcase page and the publishable login stub (`blade-ui-login`) contain Arabic sample copy because they are starter templates meant to be customized.
+
+## Component prefix (avoiding name collisions)
+
+By default, components are rendered as `<x-ui.button>` and `<x-forms.input>`. If your application defines components with the same names, configure a prefix:
+
+```env
+BLADE_UI_PREFIX=bui
+```
+
+(or set `'prefix' => 'bui'` in `config/blade-ui.php`). Component tags then become:
+
+```blade
+<x-bui::button variant="danger">Delete</x-bui::button>
+<x-bui::input name="email" label="Email" />
+<x-bui::ui.button>…</x-bui::ui.button>   {{-- grouped syntax also works --}}
+```
+
+- When a prefix is set, the unprefixed tags (`<x-ui.button>`) are **not** registered by the package, freeing those names for your application's own components. Package components are registered as explicit aliases rather than an anonymous component path so they never hijack generic tags like `<x-button>`.
+- Internal references between package components (for example, `alert` rendering `icon`) always use the fixed private namespace `<x-blade-ui::ui.icon>`, so they are never affected by your prefix or shadowed by application components.
+- **When changing the prefix**, update your existing Blade templates. For example, to rewrite templates from the default syntax to `bui`:
+
+```bash
+grep -rlE '<x-(ui|forms|layouts)\.' resources/views | xargs sed -i -E 's#<(/?)x-(ui|forms|layouts)\.#<\1x-bui::\2.#g'
+```
+
+- The `/components-demo` route automatically rewrites its tags to your configured prefix at render time. The publishable login stub (`blade-ui-login`) should be rewritten with the command above if you use a prefix.
+- A prefix must start with a letter and contain only letters, numbers, and hyphens; otherwise, booting fails early with a clear exception.
+
+## Class merging (Tailwind Merge)
+
+When passing a custom `class` attribute to a component, conflicting utilities (such as `px-2` vs. `px-4`) depend on CSS stylesheet order rather than attribute order. Install the Tailwind v4 merge package so caller classes automatically override conflicting component defaults:
+
+```bash
+composer require stamat/tailwind-merge-php
+```
+
+```blade
+<x-ui.button class="bg-red-500 px-8">Delete</x-ui.button>
+{{-- bg-brand-600 and px-4 are removed; hover:bg-brand-700 is kept because it has a different modifier --}}
+```
+
+No configuration is needed; class merging activates automatically when the package is installed. You can control it in `config/blade-ui.php`:
+
+| `merge_classes` | Behavior |
+|---|---|
+| `'auto'` (default) | Enabled automatically when `stamat/tailwind-merge-php` is installed |
+| `true` | Required; booting fails with a clear exception if the package is not installed |
+| `false` | Disabled; caller classes are appended after component classes without conflict resolution |
+
+- **Why `stamat/tailwind-merge-php`?** Package components use Tailwind CSS **v4** utilities (`shadow-xs`, `outline-hidden`, `size-*`), and `stamat/tailwind-merge-php` explicitly targets v4. `gehrisandro/tailwind-merge-php` targets Tailwind v3 and is not used automatically because it can mishandle v4 utility groups.
+- **Custom merger implementation:** Implement `BladeUi\Support\ClassMerger` and bind it in your application container:
+
+```php
+$this->app->singleton(\BladeUi\Support\ClassMerger::class, MyMerger::class);
+```
+
+- Internal conflicts within a component's own default classes (such as the focus ring color on the `success` button variant) are also resolved deterministically.
+- In published or custom components, use `$attributes->twClass([...])` instead of `$attributes->class([...])`; it falls back to standard concatenation when no merger package is installed.
 
 ## Configuration and customization
 
-Publish only the files you need to customize:
+Publish only the files you want to customize:
 
 ```bash
-php artisan vendor:publish --tag=blade-ui-config
-php artisan vendor:publish --tag=blade-ui-components
-php artisan vendor:publish --tag=blade-ui-views
-php artisan vendor:publish --tag=blade-ui-login
+php artisan vendor:publish --tag=blade-ui-config       # config/blade-ui.php
+php artisan vendor:publish --tag=blade-ui-lang         # lang/vendor/blade-ui
+php artisan vendor:publish --tag=blade-ui-components   # copy components to resources/views/components
+php artisan vendor:publish --tag=blade-ui-views        # demo and pagination views
+php artisan vendor:publish --tag=blade-ui-login        # sign-in page stub in resources/views/auth/login.blade.php
 ```
 
-These tags publish the package configuration to `config/blade-ui.php`, components to `resources/views/components`, package views to `resources/views/vendor/blade-ui`, and the login page stub to `resources/views/auth/login.blade.php`.
-
-The main configuration options are:
+Options in `config/blade-ui.php`:
 
 | Option | Purpose |
 |---|---|
-| `vite` | Entry points loaded by the `layouts/guest` component |
-| `font_url` | External font stylesheet URL; set to `null` to disable it |
+| `vite` | Vite entry points loaded by the `layouts/guest` component |
+| `font_url` | External font stylesheet URL (`null` to disable) |
 | `rtl_locales` | Locales rendered with `dir="rtl"` by the guest layout |
-| `pagination.default` | When `true`, Laravel pagination uses the package pagination view by default |
-| `demo.enabled` | Enables or disables the component demo route |
-| `demo.path` | URI path for the component demo route |
-| `demo.middleware` | Middleware applied to the component demo route |
+| `pagination.default` | When `true`, `->links()` uses the package pagination component across the application |
+| `prefix` | Component tag prefix (`null` by default); see [Component prefix](#component-prefix-avoiding-name-collisions) |
+| `merge_classes` | `'auto'`, `true`, or `false`; see [Class merging](#class-merging-tailwind-merge) |
+| `demo.enabled` / `demo.path` | Live component demo route (enabled by default in `local`, or via `BLADE_UI_DEMO=true`) |
 
-The demo route is enabled by default in the local environment. Set `BLADE_UI_DEMO=true` to enable it in another environment, or `BLADE_UI_DEMO=false` to disable it.
+**Changing the brand palette:** Override `--color-brand-*` inside an `@theme` block in your application's CSS file after importing `blade-ui.css`.
 
-To change the primary palette, override the `--color-brand-*` variables in your CSS `@theme` block after importing the package stylesheet. To customize a component, publish the components and edit the copy in your application.
+**Customizing a single component:** Publish the components (`blade-ui-components`), edit the component you want to customize, and delete any unmodified published component files so they continue receiving package updates.
+
+**Name collisions:** If your application already has a component with the same name (such as `components/ui/button.blade.php`), set `BLADE_UI_PREFIX` (see [Component prefix](#component-prefix-avoiding-name-collisions)).
+
+## Testing
+
+```bash
+composer install
+composer test
+```
+
+The Pest test suite covers component rendering, RTL logical utilities, localization, the service provider, component prefixing, class merging, the install command, and the demo route.
+
+### Browser tests (Playwright + axe-core)
+
+Real Blade components are rendered into static HTML fixture pages and tested in a headless Chromium browser with Alpine.js and Tailwind CSS:
+
+```bash
+npm install
+npx playwright install chromium
+npm run browser        # composer fixtures -> build CSS/JS -> playwright test
+```
+
+The browser suite verifies focus trapping and scroll locking in modals and drawers, keyboard arrow navigation in dropdowns and tabs (including RTL reversal), combobox filtering and selection, date-picker min/max bounds, logical edge placement for drawers and toasts, and **axe-core** (WCAG 2.1 A/AA) scans across four modes (LTR/RTL × light/dark) including open interactive states.
+
+### Contrast audit
+
+```bash
+npm run audit:contrast
+```
+
+Computes WCAG contrast ratios for component color pairs and fails if any text pair falls below 4.5:1 or any non-text UI element falls below 3:1.
+
+## Accessibility notes
+
+- Input borders (`border-slate-300`) have a lower contrast ratio than the 3:1 advisory threshold in WCAG 1.4.11 by design (form fields are always accompanied by a visible label). For projects targeting strict 1.4.11 border contrast or AAA, change the border utility to `border-slate-500` after publishing the form components.
+- A modal with `:closeable="false"` must contain at least one focusable element (such as an action button) so `@alpinejs/focus` can trap focus inside the dialog.
+- When `modal` or `drawer` is used without a `title`, it falls back to the `label` prop (or `name`) for its accessible `aria-label`.
 
 ## Local development
 
-To try the package from a neighboring directory, add a path repository to your application's `composer.json`:
+To test the package from a neighboring directory inside an application, add a path repository to the application's `composer.json`:
 
 ```json
 {
@@ -143,27 +239,17 @@ Then require the development version:
 composer require mahmoud-alqudsi/blade-ui:@dev
 ```
 
-Using `symlink: false` makes the package files available for Tailwind CSS source scanning in setups that do not scan symlinked directories.
-
-## Tests
-
-Install the development dependencies and run the Pest suite:
-
-```bash
-composer install
-composer test
-```
+Use `"symlink": false` so Tailwind CSS v4 source scanning picks up the package templates reliably.
 
 ## Troubleshooting
 
-- **Components render without styles:** Confirm that `blade-ui.css` is imported after `@import "tailwindcss";` in the CSS entry point passed to `blade-ui:install`.
-- **Tailwind does not generate component utility classes:** The package stylesheet includes Tailwind v4 `@source` directives for the package components and views. Make sure your application processes the imported stylesheet with Tailwind CSS v4.
-- **Dialogs or menus do not manage focus:** Install and register `@alpinejs/focus` as described above.
-- **Dark mode does not apply:** The package styles use the `dark` class on the root `<html>` element. The guest layout initializes that class from the saved theme or the user's system preference; custom layouts should provide equivalent theme handling.
+- **Components render without styles:** Verify that `blade-ui.css` is imported in `app.css` after `@import "tailwindcss";`. If Tailwind does not pick up the component classes, add `@source '../../vendor/mahmoud-alqudsi/blade-ui/resources';` to `app.css`.
+- **Modals or menus do not trap focus:** Ensure `@alpinejs/focus` is installed and registered before `Alpine.start()`.
+- **Dark mode does not apply:** Dark mode relies on the `dark` class on `<html>`. The `layouts/guest` component initializes it automatically; for custom layouts, copy the theme initialization script from `resources/components/layouts/guest.blade.php`.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development and contribution guidelines. Please also read the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security issue, see [SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## License
 
