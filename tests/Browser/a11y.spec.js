@@ -34,6 +34,7 @@ const scenarios = [
         setup: async (page) => {
             await page.getByRole('button', { name: 'Open modal' }).click();
             await expect(page.getByRole('dialog')).toBeVisible();
+            await page.waitForTimeout(300);
         },
     },
     {
@@ -42,6 +43,7 @@ const scenarios = [
         setup: async (page) => {
             await page.getByRole('button', { name: 'Account' }).click();
             await expect(page.getByRole('menu')).toBeVisible();
+            await page.waitForTimeout(150);
         },
     },
     {
@@ -82,7 +84,7 @@ const scenarios = [
         page: 'feedback',
         setup: async (page) => {
             await page.getByRole('button', { name: 'Show sticky toast' }).click();
-            await expect(page.getByText('Sticky toast')).toBeVisible();
+            await expect(page.getByText('Sticky toast', { exact: true })).toBeVisible();
         },
     },
 ];
