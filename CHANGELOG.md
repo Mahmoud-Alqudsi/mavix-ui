@@ -24,7 +24,7 @@ Notable changes to Mavix UI are documented here.
   - Added `:show-error="false"` support to `forms/radio` and `forms/checkbox` (preserving option hints and clean `aria-describedby` references when errors are managed by a parent group).
 - **Icons, translations, and starter stubs:**
   - Added 7 Heroicons to `ui/icon` (`bars-3`, `chevron-double-left`, `chevron-double-right`, `chevron-up-down`, `star`, `home`, `clock`), bringing the total to 30 icons.
-  - Added 31 translation keys to both `lang/ar/messages.php` and `lang/en/messages.php`.
+  - Added 30 translation keys to both `lang/ar/messages.php` and `lang/en/messages.php`.
   - Added publishable auth stubs (`mavix-ui-auth`: `login`, `register`, `forgot-password`, `reset-password`), a dashboard starter stub (`mavix-ui-dashboard`), expanded `stubs/routes.php.example`, and updated `/components-demo` with all new components.
 - **Testing & accessibility:**
   - Expanded Pest coverage to 187 tests (777 assertions), including convention checks for leading documentation comments and publishable stub integrity.
