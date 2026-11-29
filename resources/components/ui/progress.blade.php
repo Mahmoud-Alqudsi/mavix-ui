@@ -46,7 +46,7 @@
 
     <div role="progressbar" aria-valuemin="0" aria-valuemax="{{ $max }}"
          @unless ($indeterminate) aria-valuenow="{{ $value }}" @endunless
-         @if ($label) aria-labelledby="{{ $labelId }}" @else aria-label="{{ __('blade-ui::messages.progress') }}" @endif
+         @if ($label) aria-labelledby="{{ $labelId }}" @else aria-label="{{ __('mavix-ui::messages.progress') }}" @endif
          class="w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800 {{ $heightClass }}">
         <div @class([
                 'h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none',

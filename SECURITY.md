@@ -14,4 +14,4 @@ We aim to acknowledge reports within seven days. We will coordinate disclosure a
 
 ## Scope
 
-Blade UI renders dynamic values through Blade's escaped `{{ }}` syntax. Security reports are especially useful when they identify a path to cross-site scripting, such as unescaped output or unsafe interpolation into Alpine.js attributes like `x-data` and `x-bind`.
+Mavix UI renders dynamic values through Blade's escaped `{{ }}` syntax. Security reports are especially useful when they identify a path to cross-site scripting, such as unescaped output or unsafe interpolation into Alpine.js attributes like `x-data` and `x-bind`.

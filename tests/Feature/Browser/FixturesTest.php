@@ -10,7 +10,7 @@ use Illuminate\Support\ViewErrorBag;
 | Browser test fixture generator
 |--------------------------------------------------------------------------
 | Renders the real Blade components into static HTML pages in tests/Browser/dist
-| consumed by the Playwright suite. Runs only when BLADE_UI_FIXTURES=1 is set:
+| consumed by the Playwright suite. Runs only when MAVIX_UI_FIXTURES=1 is set:
 |     composer fixtures
 */
 it('renders the browser fixture pages', function () {
@@ -212,4 +212,4 @@ it('renders the browser fixture pages', function () {
     }
 
     view()->share('errors', new ViewErrorBag);
-})->skip(! getenv('BLADE_UI_FIXTURES'), 'Set BLADE_UI_FIXTURES=1 (composer fixtures) to generate browser test fixture pages.');
+})->skip(! getenv('MAVIX_UI_FIXTURES'), 'Set MAVIX_UI_FIXTURES=1 (composer fixtures) to generate browser test fixture pages.');

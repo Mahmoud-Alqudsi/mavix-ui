@@ -15,7 +15,7 @@
 @props(['name', 'title' => null, 'side' => 'end', 'width' => 'md', 'closeable' => true, 'show' => false, 'closeLabel' => null, 'label' => null])
 
 @php
-    $closeLabel ??= __('blade-ui::messages.close');
+    $closeLabel ??= __('mavix-ui::messages.close');
 @endphp
 
 @php
@@ -67,7 +67,7 @@
             @if ($closeable)
                 <button type="button" x-on:click="show = false" aria-label="{{ $closeLabel }}"
                         class="-m-1.5 ms-auto rounded-md p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-brand-500 dark:hover:bg-slate-800 dark:hover:text-slate-200">
-                    <x-blade-ui::ui.icon name="x-mark" />
+                    <x-mavix-ui::ui.icon name="x-mark" />
                 </button>
             @endif
         </div>

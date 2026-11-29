@@ -28,14 +28,14 @@ return [
     | Component prefix
     |--------------------------------------------------------------------------
     | null  : <x-ui.button> and <x-forms.input>           (default)
-    | 'bui' : <x-bui::button> and <x-bui::input>          (plus grouped <x-bui::ui.button>)
+    | 'mui' : <x-mui::button> and <x-mui::input>          (plus grouped <x-mui::ui.button>)
     |
     | Use a prefix to avoid collisions with application components that share
     | the same names (e.g. components/ui/button.blade.php). Internal references
     | between package components always resolve through a fixed private namespace
     | and are unaffected by this setting. Update your templates if you change it.
     */
-    'prefix' => env('BLADE_UI_PREFIX'),
+    'prefix' => env('MAVIX_UI_PREFIX'),
 
     /*
     |--------------------------------------------------------------------------
@@ -45,9 +45,9 @@ return [
     | true   : required (boot fails if the package is not installed)
     | false  : disabled (caller classes are appended without conflict resolution)
     |
-    | To use a custom merger implementation, bind BladeUi\Support\ClassMerger in the container.
+    | To use a custom merger implementation, bind MavixUi\Support\ClassMerger in the container.
     */
-    'merge_classes' => env('BLADE_UI_MERGE_CLASSES', 'auto'),
+    'merge_classes' => env('MAVIX_UI_MERGE_CLASSES', 'auto'),
 
     /*
     |--------------------------------------------------------------------------
@@ -63,10 +63,10 @@ return [
     |--------------------------------------------------------------------------
     | Live component demo page
     |--------------------------------------------------------------------------
-    | Enabled by default in the local environment. Can be forced with BLADE_UI_DEMO=true.
+    | Enabled by default in the local environment. Can be forced with MAVIX_UI_DEMO=true.
     */
     'demo' => [
-        'enabled' => env('BLADE_UI_DEMO', env('APP_ENV') === 'local'),
+        'enabled' => env('MAVIX_UI_DEMO', env('APP_ENV') === 'local'),
         'path' => 'components-demo',
         'middleware' => ['web'],
     ],

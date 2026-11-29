@@ -1,14 +1,14 @@
-# Blade UI
+# Mavix UI
 
-[![Tests](https://github.com/Mahmoud-Alqudsi/blade-ui/actions/workflows/tests.yml/badge.svg)](https://github.com/Mahmoud-Alqudsi/blade-ui/actions/workflows/tests.yml)
-[![Packagist](https://img.shields.io/packagist/v/mahmoud-alqudsi/blade-ui.svg)](https://packagist.org/packages/mahmoud-alqudsi/blade-ui)
+[![Tests](https://github.com/Mahmoud-Alqudsi/mavix-ui/actions/workflows/tests.yml/badge.svg)](https://github.com/Mahmoud-Alqudsi/mavix-ui/actions/workflows/tests.yml)
+[![Packagist](https://img.shields.io/packagist/v/mahmoud-alqudsi/mavix-ui.svg)](https://packagist.org/packages/mahmoud-alqudsi/mavix-ui)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-> A collection of production-ready Blade components for Laravel 13, built with Tailwind CSS v4 and Alpine.js. Blade UI includes RTL and dark mode support, accessible markup, localization, and components that work with Livewire.
+> A collection of production-ready Blade components for Laravel 13, built with Tailwind CSS v4 and Alpine.js. Mavix UI includes RTL and dark mode support, accessible markup, localization, and components that work with Livewire.
 
 - **26 UI components in `ui/`**, **11 form components in `forms/`**, and a `layouts/guest` layout
 - Components work immediately after installation without publishing any files
-- `blade-ui:install` wires the package stylesheet into your CSS entry point
+- `mavix-ui:install` wires the package stylesheet into your CSS entry point
 - Built-in Arabic (`ar`) and English (`en`) translations, configurable component prefix, and optional Tailwind v4 class conflict merging
 - Optional publishing for components, configuration, translations, and views
 - Tested with Pest (Orchestra Testbench), Playwright, and axe-core
@@ -25,8 +25,8 @@
 Install the package and run its setup command:
 
 ```bash
-composer require mahmoud-alqudsi/blade-ui
-php artisan blade-ui:install
+composer require mahmoud-alqudsi/mavix-ui
+php artisan mavix-ui:install
 ```
 
 The command adds the package stylesheet import after `@import "tailwindcss";` in `resources/css/app.css`. It also checks `package.json` and prints an install command if required npm packages are missing:
@@ -83,42 +83,42 @@ Component props, slots, and usage examples are documented in the header comments
 All default UI labels ("Close", "Previous", "Today", etc.) come from the package translation files and follow `app()->getLocale()`. **Arabic (`ar`) and English (`en`)** are included out of the box, and any other locale falls back to `config('app.fallback_locale')`.
 
 ```bash
-php artisan vendor:publish --tag=blade-ui-lang   # -> lang/vendor/blade-ui
+php artisan vendor:publish --tag=mavix-ui-lang   # -> lang/vendor/mavix-ui
 ```
 
-To add a new language, create `lang/vendor/blade-ui/fr/messages.php` (copy the `en` file and translate its values), or edit existing labels. To override a label for a single component instance, pass the corresponding prop directly:
+To add a new language, create `lang/vendor/mavix-ui/fr/messages.php` (copy the `en` file and translate its values), or edit existing labels. To override a label for a single component instance, pass the corresponding prop directly:
 
 ```blade
 <x-ui.modal name="m" close-label="Dismiss">…</x-ui.modal>
 ```
 
-> Note: The `/components-demo` showcase page and the publishable login stub (`blade-ui-login`) contain Arabic sample copy because they are starter templates meant to be customized.
+> Note: The `/components-demo` showcase page and the publishable login stub (`mavix-ui-login`) contain Arabic sample copy because they are starter templates meant to be customized.
 
 ## Component prefix (avoiding name collisions)
 
 By default, components are rendered as `<x-ui.button>` and `<x-forms.input>`. If your application defines components with the same names, configure a prefix:
 
 ```env
-BLADE_UI_PREFIX=bui
+MAVIX_UI_PREFIX=mui
 ```
 
-(or set `'prefix' => 'bui'` in `config/blade-ui.php`). Component tags then become:
+(or set `'prefix' => 'mui'` in `config/mavix-ui.php`). Component tags then become:
 
 ```blade
-<x-bui::button variant="danger">Delete</x-bui::button>
-<x-bui::input name="email" label="Email" />
-<x-bui::ui.button>…</x-bui::ui.button>   {{-- grouped syntax also works --}}
+<x-mui::button variant="danger">Delete</x-mui::button>
+<x-mui::input name="email" label="Email" />
+<x-mui::ui.button>…</x-mui::ui.button>   {{-- grouped syntax also works --}}
 ```
 
 - When a prefix is set, the unprefixed tags (`<x-ui.button>`) are **not** registered by the package, freeing those names for your application's own components. Package components are registered as explicit aliases rather than an anonymous component path so they never hijack generic tags like `<x-button>`.
-- Internal references between package components (for example, `alert` rendering `icon`) always use the fixed private namespace `<x-blade-ui::ui.icon>`, so they are never affected by your prefix or shadowed by application components.
-- **When changing the prefix**, update your existing Blade templates. For example, to rewrite templates from the default syntax to `bui`:
+- Internal references between package components (for example, `alert` rendering `icon`) always use the fixed private namespace `<x-mavix-ui::ui.icon>`, so they are never affected by your prefix or shadowed by application components.
+- **When changing the prefix**, update your existing Blade templates. For example, to rewrite templates from the default syntax to `mui`:
 
 ```bash
-grep -rlE '<x-(ui|forms|layouts)\.' resources/views | xargs sed -i -E 's#<(/?)x-(ui|forms|layouts)\.#<\1x-bui::\2.#g'
+grep -rlE '<x-(ui|forms|layouts)\.' resources/views | xargs sed -i -E 's#<(/?)x-(ui|forms|layouts)\.#<\1x-mui::\2.#g'
 ```
 
-- The `/components-demo` route automatically rewrites its tags to your configured prefix at render time. The publishable login stub (`blade-ui-login`) should be rewritten with the command above if you use a prefix.
+- The `/components-demo` route automatically rewrites its tags to your configured prefix at render time. The publishable login stub (`mavix-ui-login`) should be rewritten with the command above if you use a prefix.
 - A prefix must start with a letter and contain only letters, numbers, and hyphens; otherwise, booting fails early with a clear exception.
 
 ## Class merging (Tailwind Merge)
@@ -134,7 +134,7 @@ composer require stamat/tailwind-merge-php
 {{-- bg-brand-600 and px-4 are removed; hover:bg-brand-700 is kept because it has a different modifier --}}
 ```
 
-No configuration is needed; class merging activates automatically when the package is installed. You can control it in `config/blade-ui.php`:
+No configuration is needed; class merging activates automatically when the package is installed. You can control it in `config/mavix-ui.php`:
 
 | `merge_classes` | Behavior |
 |---|---|
@@ -143,10 +143,10 @@ No configuration is needed; class merging activates automatically when the packa
 | `false` | Disabled; caller classes are appended after component classes without conflict resolution |
 
 - **Why `stamat/tailwind-merge-php`?** Package components use Tailwind CSS **v4** utilities (`shadow-xs`, `outline-hidden`, `size-*`), and `stamat/tailwind-merge-php` explicitly targets v4. `gehrisandro/tailwind-merge-php` targets Tailwind v3 and is not used automatically because it can mishandle v4 utility groups.
-- **Custom merger implementation:** Implement `BladeUi\Support\ClassMerger` and bind it in your application container:
+- **Custom merger implementation:** Implement `MavixUi\Support\ClassMerger` and bind it in your application container:
 
 ```php
-$this->app->singleton(\BladeUi\Support\ClassMerger::class, MyMerger::class);
+$this->app->singleton(\MavixUi\Support\ClassMerger::class, MyMerger::class);
 ```
 
 - Internal conflicts within a component's own default classes (such as the focus ring color on the `success` button variant) are also resolved deterministically.
@@ -157,14 +157,14 @@ $this->app->singleton(\BladeUi\Support\ClassMerger::class, MyMerger::class);
 Publish only the files you want to customize:
 
 ```bash
-php artisan vendor:publish --tag=blade-ui-config       # config/blade-ui.php
-php artisan vendor:publish --tag=blade-ui-lang         # lang/vendor/blade-ui
-php artisan vendor:publish --tag=blade-ui-components   # copy components to resources/views/components
-php artisan vendor:publish --tag=blade-ui-views        # demo and pagination views
-php artisan vendor:publish --tag=blade-ui-login        # sign-in page stub in resources/views/auth/login.blade.php
+php artisan vendor:publish --tag=mavix-ui-config       # config/mavix-ui.php
+php artisan vendor:publish --tag=mavix-ui-lang         # lang/vendor/mavix-ui
+php artisan vendor:publish --tag=mavix-ui-components   # copy components to resources/views/components
+php artisan vendor:publish --tag=mavix-ui-views        # demo and pagination views
+php artisan vendor:publish --tag=mavix-ui-login        # sign-in page stub in resources/views/auth/login.blade.php
 ```
 
-Options in `config/blade-ui.php`:
+Options in `config/mavix-ui.php`:
 
 | Option | Purpose |
 |---|---|
@@ -174,13 +174,13 @@ Options in `config/blade-ui.php`:
 | `pagination.default` | When `true`, `->links()` uses the package pagination component across the application |
 | `prefix` | Component tag prefix (`null` by default); see [Component prefix](#component-prefix-avoiding-name-collisions) |
 | `merge_classes` | `'auto'`, `true`, or `false`; see [Class merging](#class-merging-tailwind-merge) |
-| `demo.enabled` / `demo.path` | Live component demo route (enabled by default in `local`, or via `BLADE_UI_DEMO=true`) |
+| `demo.enabled` / `demo.path` | Live component demo route (enabled by default in `local`, or via `MAVIX_UI_DEMO=true`) |
 
-**Changing the brand palette:** Override `--color-brand-*` inside an `@theme` block in your application's CSS file after importing `blade-ui.css`.
+**Changing the brand palette:** Override `--color-brand-*` inside an `@theme` block in your application's CSS file after importing `mavix-ui.css`.
 
-**Customizing a single component:** Publish the components (`blade-ui-components`), edit the component you want to customize, and delete any unmodified published component files so they continue receiving package updates.
+**Customizing a single component:** Publish the components (`mavix-ui-components`), edit the component you want to customize, and delete any unmodified published component files so they continue receiving package updates.
 
-**Name collisions:** If your application already has a component with the same name (such as `components/ui/button.blade.php`), set `BLADE_UI_PREFIX` (see [Component prefix](#component-prefix-avoiding-name-collisions)).
+**Name collisions:** If your application already has a component with the same name (such as `components/ui/button.blade.php`), set `MAVIX_UI_PREFIX` (see [Component prefix](#component-prefix-avoiding-name-collisions)).
 
 ## Testing
 
@@ -226,7 +226,7 @@ To test the package from a neighboring directory inside an application, add a pa
     "repositories": [
         {
             "type": "path",
-            "url": "../blade-ui",
+            "url": "../mavix-ui",
             "options": { "symlink": false }
         }
     ]
@@ -236,14 +236,14 @@ To test the package from a neighboring directory inside an application, add a pa
 Then require the development version:
 
 ```bash
-composer require mahmoud-alqudsi/blade-ui:@dev
+composer require mahmoud-alqudsi/mavix-ui:@dev
 ```
 
 Use `"symlink": false` so Tailwind CSS v4 source scanning picks up the package templates reliably.
 
 ## Troubleshooting
 
-- **Components render without styles:** Verify that `blade-ui.css` is imported in `app.css` after `@import "tailwindcss";`. If Tailwind does not pick up the component classes, add `@source '../../vendor/mahmoud-alqudsi/blade-ui/resources';` to `app.css`.
+- **Components render without styles:** Verify that `mavix-ui.css` is imported in `app.css` after `@import "tailwindcss";`. If Tailwind does not pick up the component classes, add `@source '../../vendor/mahmoud-alqudsi/mavix-ui/resources';` to `app.css`.
 - **Modals or menus do not trap focus:** Ensure `@alpinejs/focus` is installed and registered before `Alpine.start()`.
 - **Dark mode does not apply:** Dark mode relies on the `dark` class on `<html>`. The `layouts/guest` component initializes it automatically; for custom layouts, copy the theme initialization script from `resources/components/layouts/guest.blade.php`.
 
@@ -253,4 +253,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT
 
 ## License
 
-Blade UI is open-source software licensed under the [MIT license](LICENSE).
+Mavix UI is open-source software licensed under the [MIT license](LICENSE).

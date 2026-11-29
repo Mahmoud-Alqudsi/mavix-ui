@@ -93,7 +93,7 @@ it('defines every translation key the components use', function () use ($root) {
 
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/resources')) as $file) {
         if ($file->isFile() && str_ends_with($file->getFilename(), '.blade.php')) {
-            preg_match_all('/blade-ui::messages\.([a-z_]+)/', file_get_contents($file->getPathname()), $matches);
+            preg_match_all('/mavix-ui::messages\.([a-z_]+)/', file_get_contents($file->getPathname()), $matches);
             $used = array_merge($used, $matches[1]);
         }
     }
@@ -117,7 +117,7 @@ it('keeps hard-coded Arabic out of component props', function () use ($root) {
 });
 
 it('publishes the translations under a dedicated tag', function () {
-    $paths = \Illuminate\Support\ServiceProvider::pathsToPublish(\BladeUi\BladeUiServiceProvider::class, 'blade-ui-lang');
+    $paths = \Illuminate\Support\ServiceProvider::pathsToPublish(\MavixUi\MavixUiServiceProvider::class, 'mavix-ui-lang');
 
     expect($paths)->not->toBeEmpty();
 });

@@ -11,7 +11,7 @@
 @props(['size' => 'md', 'label' => null])
 
 @php
-    $label ??= __('blade-ui::messages.loading');
+    $label ??= __('mavix-ui::messages.loading');
 @endphp
 
 @php

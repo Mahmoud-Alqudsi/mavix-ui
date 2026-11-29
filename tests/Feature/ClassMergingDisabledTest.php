@@ -1,10 +1,10 @@
 <?php
 
-namespace BladeUi\Tests\Feature;
+namespace MavixUi\Tests\Feature;
 
-use BladeUi\Support\ClassMerger;
-use BladeUi\Support\PassthroughMerger;
-use BladeUi\Tests\TestCase;
+use MavixUi\Support\ClassMerger;
+use MavixUi\Support\PassthroughMerger;
+use MavixUi\Tests\TestCase;
 
 class ClassMergingDisabledTest extends TestCase
 {
@@ -12,7 +12,7 @@ class ClassMergingDisabledTest extends TestCase
     {
         parent::defineEnvironment($app);
 
-        $app['config']->set('blade-ui.merge_classes', false);
+        $app['config']->set('mavix-ui.merge_classes', false);
     }
 
     public function test_the_passthrough_merger_is_bound(): void
@@ -22,7 +22,7 @@ class ClassMergingDisabledTest extends TestCase
 
     public function test_conflicting_classes_are_kept_when_merging_is_disabled(): void
     {
-        $tokens = bladeUiClassTokens((string) $this->blade('<x-ui.button class="bg-red-500">x</x-ui.button>'));
+        $tokens = mavixUiClassTokens((string) $this->blade('<x-ui.button class="bg-red-500">x</x-ui.button>'));
 
         $this->assertContains('bg-brand-600', $tokens);
         $this->assertContains('bg-red-500', $tokens);

@@ -1,12 +1,12 @@
-# Contributing to Blade UI
+# Contributing to Mavix UI
 
 Thank you for your interest in contributing! Contributions are welcome, including bug fixes, accessibility improvements, new components, and documentation updates.
 
 ## Local setup
 
 ```bash
-git clone https://github.com/Mahmoud-Alqudsi/blade-ui.git
-cd blade-ui
+git clone https://github.com/Mahmoud-Alqudsi/mavix-ui.git
+cd mavix-ui
 composer install
 composer test
 ```
@@ -20,10 +20,10 @@ composer test
 - **Accessibility:** Include proper ARIA roles and attributes, `focus-visible:ring-*` keyboard focus indicators, and `motion-reduce:` variants for animations. Use `focus-visible:outline-hidden` instead of `outline-none`.
 - **Static Tailwind class names:** Never construct Tailwind class names dynamically (e.g. `bg-{$color}-500`); write full class strings inside a `match()` expression so Tailwind can scan them.
 - **Class merging:** Merge classes using `$attributes->twClass([...])` rather than `->class([...])`. It behaves like `class` by default and resolves caller class conflicts when `stamat/tailwind-merge-php` is installed (enforced by `ConventionsTest`).
-- **Internal component references:** Reference sibling package components via the private internal namespace (`<x-blade-ui::ui.icon>`, `<x-blade-ui::forms.label>`) rather than public tags (`<x-ui.icon>`). Keep usage examples inside `{{-- --}}` comments in the default public syntax.
-- **Unique file names:** Component file names must be unique across `ui/`, `forms/`, and `layouts/` so flat prefixed tags (`<x-bui::button>`) never collide.
+- **Internal component references:** Reference sibling package components via the private internal namespace (`<x-mavix-ui::ui.icon>`, `<x-mavix-ui::forms.label>`) rather than public tags (`<x-ui.icon>`). Keep usage examples inside `{{-- --}}` comments in the default public syntax.
+- **Unique file names:** Component file names must be unique across `ui/`, `forms/`, and `layouts/` so flat prefixed tags (`<x-mui::button>`) never collide.
 - Rely on JavaScript (Alpine.js) only where interactive behavior requires it.
-- **No hard-coded UI strings:** Every user-facing or screen-reader default string must come from `lang/*/messages.php` via `__('blade-ui::messages.key')`. Default the prop to `null` in `@props` and resolve it with `$prop ??= __('blade-ui::messages.key')` in the `@php` block. Add new keys to both `lang/ar/messages.php` and `lang/en/messages.php` (verified by `LocalizationTest`).
+- **No hard-coded UI strings:** Every user-facing or screen-reader default string must come from `lang/*/messages.php` via `__('mavix-ui::messages.key')`. Default the prop to `null` in `@props` and resolve it with `$prop ??= __('mavix-ui::messages.key')` in the `@php` block. Add new keys to both `lang/ar/messages.php` and `lang/en/messages.php` (verified by `LocalizationTest`).
 
 ## Tests
 

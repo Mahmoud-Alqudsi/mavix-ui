@@ -1,6 +1,6 @@
 <?php
 
-namespace BladeUi\Support;
+namespace MavixUi\Support;
 
 use Illuminate\Contracts\Container\Container;
 use RuntimeException;
@@ -39,7 +39,7 @@ final class TailwindClassMerger implements ClassMerger
         if ($mode === true || in_array($mode, ['true', '1', 'on', 'yes'], true)) {
             if (! $installed) {
                 throw new RuntimeException(
-                    'blade-ui.merge_classes is set to true, but '.self::PACKAGE.' is not installed. '.
+                    'mavix-ui.merge_classes is set to true, but '.self::PACKAGE.' is not installed. '.
                     'Run: composer require '.self::PACKAGE.' or set the option to "auto".'
                 );
             }

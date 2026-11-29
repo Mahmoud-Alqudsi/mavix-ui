@@ -1,2 +1,2 @@
-{{-- Package pagination view: $users->links('blade-ui::pagination') or enable blade-ui.pagination.default. --}}
-<x-blade-ui::ui.pagination :paginator="$paginator" />
+{{-- Package pagination view: $users->links('mavix-ui::pagination') or enable mavix-ui.pagination.default. --}}
+<x-mavix-ui::ui.pagination :paginator="$paginator" />

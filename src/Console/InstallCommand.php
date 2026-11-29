@@ -1,15 +1,15 @@
 <?php
 
-namespace BladeUi\Console;
+namespace MavixUi\Console;
 
 use Illuminate\Console\Command;
 
 class InstallCommand extends Command
 {
-    protected $signature = 'blade-ui:install
+    protected $signature = 'mavix-ui:install
                             {--css= : Path to the main CSS file (defaults to resources/css/app.css)}';
 
-    protected $description = 'Connect Blade UI to the main Tailwind stylesheet and show the remaining setup steps';
+    protected $description = 'Connect Mavix UI to the main Tailwind stylesheet and show the remaining setup steps';
 
     /** npm packages required by the library. */
     protected array $nodePackages = ['tailwindcss', '@tailwindcss/vite', 'alpinejs', '@alpinejs/focus'];
@@ -36,8 +36,8 @@ class InstallCommand extends Command
 
         $css = (string) file_get_contents($cssPath);
 
-        if (str_contains($css, 'blade-ui.css')) {
-            $this->components->info('The CSS file is already connected to Blade UI.');
+        if (str_contains($css, 'mavix-ui.css')) {
+            $this->components->info('The CSS file is already connected to Mavix UI.');
 
             return;
         }
@@ -89,13 +89,13 @@ class InstallCommand extends Command
         $this->line("  import focus from '@alpinejs/focus';");
         $this->line('  Alpine.plugin(focus);');
         $this->newLine();
-        $this->line('Then run npm run dev. To view the component showcase, open /'.config('blade-ui.demo.path', 'components-demo').' (in the local environment).');
+        $this->line('Then run npm run dev. To view the component showcase, open /'.config('mavix-ui.demo.path', 'components-demo').' (in the local environment).');
     }
 
-    /** Relative path from the CSS file directory to blade-ui.css in vendor. */
+    /** Relative path from the CSS file directory to mavix-ui.css in vendor. */
     protected function relativeImportPath(string $cssPath): string
     {
-        $target = base_path('vendor/'.$this->packageName().'/resources/css/blade-ui.css');
+        $target = base_path('vendor/'.$this->packageName().'/resources/css/mavix-ui.css');
 
         $split = fn (string $path) => array_values(array_filter(explode('/', str_replace('\\', '/', $path)), 'strlen'));
 
@@ -114,6 +114,6 @@ class InstallCommand extends Command
     {
         $composer = json_decode((string) file_get_contents(dirname(__DIR__, 2).'/composer.json'), true);
 
-        return $composer['name'] ?? 'mahmoud-alqudsi/blade-ui';
+        return $composer['name'] ?? 'mahmoud-alqudsi/mavix-ui';
     }
 }

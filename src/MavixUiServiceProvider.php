@@ -1,12 +1,7 @@
 <?php
 
-namespace BladeUi;
+namespace MavixUi;
 
-use BladeUi\Console\InstallCommand;
-use BladeUi\Support\ClassMerger;
-use BladeUi\Support\PassthroughMerger;
-use BladeUi\Support\TagPrefixer;
-use BladeUi\Support\TailwindClassMerger;
 use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Arr;
@@ -14,39 +9,44 @@ use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\View\ComponentAttributeBag;
+use MavixUi\Console\InstallCommand;
+use MavixUi\Support\ClassMerger;
+use MavixUi\Support\PassthroughMerger;
+use MavixUi\Support\TagPrefixer;
+use MavixUi\Support\TailwindClassMerger;
 
-class BladeUiServiceProvider extends ServiceProvider
+class MavixUiServiceProvider extends ServiceProvider
 {
     /**
-     * Private namespace used by package components to reference one another (<x-blade-ui::ui.icon>).
+     * Private namespace used by package components to reference one another (<x-mavix-ui::ui.icon>).
      * Always fixed: unaffected by the configured prefix or by application components with the same names.
      */
-    public const INTERNAL_NAMESPACE = 'blade-ui';
+    public const INTERNAL_NAMESPACE = 'mavix-ui';
 
     /** View namespace pointing to the components directory (target for component aliases). */
-    public const COMPONENT_VIEWS = 'blade-ui-components';
+    public const COMPONENT_VIEWS = 'mavix-ui-components';
 
     public function register(): void
     {
-        $this->mergeConfigFrom($this->root('config/blade-ui.php'), 'blade-ui');
+        $this->mergeConfigFrom($this->root('config/mavix-ui.php'), 'mavix-ui');
 
         $this->app->singleton(ClassMerger::class, fn (Application $app) => $this->makeClassMerger($app));
     }
 
     public function boot(): void
     {
-        // Package views (demo and pagination): view('blade-ui::demo')
-        $this->loadViewsFrom($this->root('resources/views'), 'blade-ui');
+        // Package views (demo and pagination): view('mavix-ui::demo')
+        $this->loadViewsFrom($this->root('resources/views'), 'mavix-ui');
 
-        // Translations: __('blade-ui::messages.close')
-        $this->loadTranslationsFrom($this->root('lang'), 'blade-ui');
+        // Translations: __('mavix-ui::messages.close')
+        $this->loadTranslationsFrom($this->root('lang'), 'mavix-ui');
 
         $this->registerComponents();
         $this->registerClassMerging();
 
-        if (config('blade-ui.pagination.default')) {
-            Paginator::defaultView('blade-ui::pagination');
-            Paginator::defaultSimpleView('blade-ui::pagination');
+        if (config('mavix-ui.pagination.default')) {
+            Paginator::defaultView('mavix-ui::pagination');
+            Paginator::defaultSimpleView('mavix-ui::pagination');
         }
 
         $this->registerDemoRoute();
@@ -59,7 +59,7 @@ class BladeUiServiceProvider extends ServiceProvider
 
     /**
      * Without prefix: <x-ui.button> and <x-forms.input>         (anonymous component path)
-     * Prefix "bui":   <x-bui::button> and <x-bui::ui.button>    (explicit aliases, no unprefixed tags)
+     * Prefix "mui":   <x-mui::button> and <x-mui::ui.button>    (explicit aliases, no unprefixed tags)
      *
      * Explicit component aliases (Blade::component) are used in prefix mode instead of anonymous
      * component paths: an alias matches literally and is checked first, so it never hijacks a generic
@@ -68,15 +68,15 @@ class BladeUiServiceProvider extends ServiceProvider
     protected function registerComponents(): void
     {
         $root = $this->root('resources/components');
-        $prefix = TagPrefixer::normalize(config('blade-ui.prefix'));
+        $prefix = TagPrefixer::normalize(config('mavix-ui.prefix'));
 
-        // View namespace for package components: view('blade-ui-components::ui.button')
+        // View namespace for package components: view('mavix-ui-components::ui.button')
         $this->loadViewsFrom($root, self::COMPONENT_VIEWS);
 
         foreach ($this->discoverComponents($root) as ['group' => $group, 'name' => $name]) {
             $view = self::COMPONENT_VIEWS."::{$group}.{$name}";
 
-            // Always register fixed internal references: <x-blade-ui::ui.icon>
+            // Always register fixed internal references: <x-mavix-ui::ui.icon>
             Blade::component($view, self::INTERNAL_NAMESPACE."::{$group}.{$name}");
 
             if ($prefix !== null) {
@@ -111,7 +111,7 @@ class BladeUiServiceProvider extends ServiceProvider
     protected function registerClassMerging(): void
     {
         // Fail early with a clear message if class merging is explicitly required without the package installed.
-        TailwindClassMerger::shouldUse(config('blade-ui.merge_classes', 'auto'), TailwindClassMerger::isInstalled());
+        TailwindClassMerger::shouldUse(config('mavix-ui.merge_classes', 'auto'), TailwindClassMerger::isInstalled());
 
         ComponentAttributeBag::macro('twClass', function ($classList) {
             /** @var ComponentAttributeBag $this */
@@ -135,7 +135,7 @@ class BladeUiServiceProvider extends ServiceProvider
     protected function makeClassMerger(Application $app): ClassMerger
     {
         $useTailwind = TailwindClassMerger::shouldUse(
-            config('blade-ui.merge_classes', 'auto'),
+            config('mavix-ui.merge_classes', 'auto'),
             TailwindClassMerger::isInstalled()
         );
 
@@ -144,42 +144,42 @@ class BladeUiServiceProvider extends ServiceProvider
 
     protected function registerDemoRoute(): void
     {
-        if (! config('blade-ui.demo.enabled') || $this->app->routesAreCached()) {
+        if (! config('mavix-ui.demo.enabled') || $this->app->routesAreCached()) {
             return;
         }
 
-        Route::middleware(config('blade-ui.demo.middleware', ['web']))
-            ->get(config('blade-ui.demo.path', 'components-demo'), function () {
+        Route::middleware(config('mavix-ui.demo.middleware', ['web']))
+            ->get(config('mavix-ui.demo.path', 'components-demo'), function () {
                 // Keep the demo view written in default syntax and rewrite tags to the configured prefix at render time.
-                $source = (string) file_get_contents(view()->getFinder()->find('blade-ui::demo'));
+                $source = (string) file_get_contents(view()->getFinder()->find('mavix-ui::demo'));
 
-                return Blade::render(TagPrefixer::rewrite($source, config('blade-ui.prefix')));
+                return Blade::render(TagPrefixer::rewrite($source, config('mavix-ui.prefix')));
             })
-            ->name('blade-ui.demo');
+            ->name('mavix-ui.demo');
     }
 
     protected function registerPublishing(): void
     {
         $this->publishes([
-            $this->root('config/blade-ui.php') => config_path('blade-ui.php'),
-        ], 'blade-ui-config');
+            $this->root('config/mavix-ui.php') => config_path('mavix-ui.php'),
+        ], 'mavix-ui-config');
 
         // Copy components into the application for customization.
         $this->publishes([
             $this->root('resources/components') => resource_path('views/components'),
-        ], 'blade-ui-components');
+        ], 'mavix-ui-components');
 
         $this->publishes([
-            $this->root('resources/views') => resource_path('views/vendor/blade-ui'),
-        ], 'blade-ui-views');
+            $this->root('resources/views') => resource_path('views/vendor/mavix-ui'),
+        ], 'mavix-ui-views');
 
         $this->publishes([
-            $this->root('lang') => $this->app->langPath('vendor/blade-ui'),
-        ], 'blade-ui-lang');
+            $this->root('lang') => $this->app->langPath('vendor/mavix-ui'),
+        ], 'mavix-ui-lang');
 
         $this->publishes([
             $this->root('stubs/login.blade.php') => resource_path('views/auth/login.blade.php'),
-        ], 'blade-ui-login');
+        ], 'mavix-ui-login');
     }
 
     protected function root(string $path = ''): string

@@ -1,14 +1,14 @@
 <?php
 
 it('resolves components through the private internal namespace', function () {
-    $this->blade('<x-blade-ui::ui.icon name="mail" />')->assertSee('<svg', false);
-    $this->blade('<x-blade-ui::forms.label for="x">Label</x-blade-ui::forms.label>')
+    $this->blade('<x-mavix-ui::ui.icon name="mail" />')->assertSee('<svg', false);
+    $this->blade('<x-mavix-ui::forms.label for="x">Label</x-mavix-ui::forms.label>')
         ->assertSee('for="x"', false)
         ->assertSee('Label');
 });
 
 it('is not shadowed by project components that reuse the internal names', function () {
-    $dir = sys_get_temp_dir().'/bui-shadow-'.uniqid();
+    $dir = sys_get_temp_dir().'/mui-shadow-'.uniqid();
     mkdir($dir.'/components/ui', 0777, true);
     mkdir($dir.'/components/forms', 0777, true);
     file_put_contents($dir.'/components/ui/icon.blade.php', 'APP-ICON');
@@ -29,6 +29,6 @@ it('is not shadowed by project components that reuse the internal names', functi
 it('uses the private namespace in the package pagination view', function () {
     $paginator = new Illuminate\Pagination\LengthAwarePaginator(collect(range(1, 10)), 50, 10, 2, ['path' => '/users']);
 
-    expect(view('blade-ui::pagination', ['paginator' => $paginator])->render())
+    expect(view('mavix-ui::pagination', ['paginator' => $paginator])->render())
         ->toContain('role="navigation"');
 });

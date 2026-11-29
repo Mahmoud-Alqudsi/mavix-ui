@@ -1,9 +1,9 @@
 <?php
 
-namespace BladeUi\Tests;
+namespace MavixUi\Tests;
 
-use BladeUi\BladeUiServiceProvider;
 use Illuminate\Foundation\Testing\Concerns\InteractsWithViews;
+use MavixUi\MavixUiServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 abstract class TestCase extends Orchestra
@@ -19,6 +19,6 @@ abstract class TestCase extends Orchestra
 
     protected function getPackageProviders($app): array
     {
-        return [BladeUiServiceProvider::class];
+        return [MavixUiServiceProvider::class];
     }
 }

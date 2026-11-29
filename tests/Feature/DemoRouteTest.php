@@ -1,8 +1,8 @@
 <?php
 
-namespace BladeUi\Tests\Feature;
+namespace MavixUi\Tests\Feature;
 
-use BladeUi\Tests\TestCase;
+use MavixUi\Tests\TestCase;
 
 class DemoRouteTest extends TestCase
 {
@@ -10,7 +10,7 @@ class DemoRouteTest extends TestCase
     {
         parent::defineEnvironment($app);
 
-        $app['config']->set('blade-ui.demo.enabled', true);
+        $app['config']->set('mavix-ui.demo.enabled', true);
     }
 
     public function test_the_demo_page_is_served_when_enabled(): void

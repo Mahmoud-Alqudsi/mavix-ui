@@ -1,6 +1,6 @@
 <?php
 
-namespace BladeUi\Support;
+namespace MavixUi\Support;
 
 /** Concatenates class lists in order without conflict resolution (Laravel's default behavior). */
 final class PassthroughMerger implements ClassMerger

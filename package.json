@@ -1,8 +1,8 @@
 {
-  "name": "blade-ui-browser-tests",
+  "name": "mavix-ui-browser-tests",
   "private": true,
   "type": "module",
-  "description": "Browser testing tools (Playwright + axe-core) for Blade UI. Not shipped with the package.",
+  "description": "Browser testing tools (Playwright + axe-core) for Mavix UI. Not shipped with the package.",
   "scripts": {
     "build:browser": "tailwindcss -i tests/Browser/app.css -o tests/Browser/dist/app.css && esbuild tests/Browser/app.js --bundle --minify --outfile=tests/Browser/dist/app.js",
     "test:browser": "playwright test",

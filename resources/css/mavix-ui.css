@@ -1,7 +1,7 @@
 /*
- * Blade UI design system (Tailwind CSS v4).
+ * Mavix UI design system (Tailwind CSS v4).
  * Import this file from app.css immediately after: @import "tailwindcss";
- * (Added automatically by php artisan blade-ui:install.)
+ * (Added automatically by php artisan mavix-ui:install.)
  */
 
 /* Scan paths are relative to this file so Tailwind picks up package component classes. */

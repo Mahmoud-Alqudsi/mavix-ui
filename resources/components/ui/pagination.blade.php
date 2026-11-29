@@ -20,9 +20,9 @@
 ])
 
 @php
-    $prevLabel ??= __('blade-ui::messages.previous');
-    $nextLabel ??= __('blade-ui::messages.next');
-    $navLabel ??= __('blade-ui::messages.pagination');
+    $prevLabel ??= __('mavix-ui::messages.previous');
+    $nextLabel ??= __('mavix-ui::messages.next');
+    $navLabel ??= __('mavix-ui::messages.pagination');
 @endphp
 
 @php
@@ -56,7 +56,7 @@
          {{ $attributes->twClass('flex flex-col items-center justify-between gap-3 sm:flex-row') }}>
         @if ($isLengthAware && $showSummary)
             <p class="text-sm text-slate-600 dark:text-slate-400">
-                {{ __('blade-ui::messages.showing', ['from' => $paginator->firstItem(), 'to' => $paginator->lastItem(), 'total' => $paginator->total()]) }}
+                {{ __('mavix-ui::messages.showing', ['from' => $paginator->firstItem(), 'to' => $paginator->lastItem(), 'total' => $paginator->total()]) }}
             </p>
         @else
             <span aria-hidden="true"></span>
@@ -66,11 +66,11 @@
             <li>
                 @if ($paginator->onFirstPage())
                     <a role="link" aria-disabled="true" aria-label="{{ $prevLabel }}" class="{{ $itemBase }} {{ $disabledClass }}">
-                        <x-blade-ui::ui.icon name="chevron-left" size="size-4" class="rtl:rotate-180" />
+                        <x-mavix-ui::ui.icon name="chevron-left" size="size-4" class="rtl:rotate-180" />
                     </a>
                 @else
                     <a href="{{ $paginator->previousPageUrl() }}" rel="prev" aria-label="{{ $prevLabel }}" class="{{ $itemBase }} {{ $linkClass }}">
-                        <x-blade-ui::ui.icon name="chevron-left" size="size-4" class="rtl:rotate-180" />
+                        <x-mavix-ui::ui.icon name="chevron-left" size="size-4" class="rtl:rotate-180" />
                     </a>
                 @endif
             </li>
@@ -82,7 +82,7 @@
                     @elseif ($entry === $current)
                         <span aria-current="page" class="{{ $itemBase }} {{ $currentClass }}">{{ $entry }}</span>
                     @else
-                        <a href="{{ $paginator->url($entry) }}" aria-label="{{ __('blade-ui::messages.go_to_page', ['page' => $entry]) }}" class="{{ $itemBase }} {{ $linkClass }}">{{ $entry }}</a>
+                        <a href="{{ $paginator->url($entry) }}" aria-label="{{ __('mavix-ui::messages.go_to_page', ['page' => $entry]) }}" class="{{ $itemBase }} {{ $linkClass }}">{{ $entry }}</a>
                     @endif
                 </li>
             @endforeach
@@ -90,11 +90,11 @@
             <li>
                 @if ($paginator->hasMorePages())
                     <a href="{{ $paginator->nextPageUrl() }}" rel="next" aria-label="{{ $nextLabel }}" class="{{ $itemBase }} {{ $linkClass }}">
-                        <x-blade-ui::ui.icon name="chevron-right" size="size-4" class="rtl:rotate-180" />
+                        <x-mavix-ui::ui.icon name="chevron-right" size="size-4" class="rtl:rotate-180" />
                     </a>
                 @else
                     <a role="link" aria-disabled="true" aria-label="{{ $nextLabel }}" class="{{ $itemBase }} {{ $disabledClass }}">
-                        <x-blade-ui::ui.icon name="chevron-right" size="size-4" class="rtl:rotate-180" />
+                        <x-mavix-ui::ui.icon name="chevron-right" size="size-4" class="rtl:rotate-180" />
                     </a>
                 @endif
             </li>

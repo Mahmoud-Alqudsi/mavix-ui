@@ -4,11 +4,11 @@ use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Route;
 
 it('merges the default configuration', function () {
-    expect(config('blade-ui.rtl_locales'))->toContain('ar')
-        ->and(config('blade-ui.pagination.default'))->toBeFalse()
-        ->and(config('blade-ui.vite'))->toBe(['resources/css/app.css', 'resources/js/app.js'])
-        ->and(config('blade-ui.prefix'))->toBeNull()
-        ->and(config('blade-ui.merge_classes'))->toBe('auto');
+    expect(config('mavix-ui.rtl_locales'))->toContain('ar')
+        ->and(config('mavix-ui.pagination.default'))->toBeFalse()
+        ->and(config('mavix-ui.vite'))->toBe(['resources/css/app.css', 'resources/js/app.js'])
+        ->and(config('mavix-ui.prefix'))->toBeNull()
+        ->and(config('mavix-ui.merge_classes'))->toBe('auto');
 });
 
 it('resolves package components without publishing anything', function () {
@@ -17,14 +17,14 @@ it('resolves package components without publishing anything', function () {
 });
 
 it('loads the package view namespace', function () {
-    expect(view()->exists('blade-ui::demo'))->toBeTrue()
-        ->and(view()->exists('blade-ui::pagination'))->toBeTrue();
+    expect(view()->exists('mavix-ui::demo'))->toBeTrue()
+        ->and(view()->exists('mavix-ui::pagination'))->toBeTrue();
 });
 
 it('registers the install command', function () {
-    expect(array_keys(Artisan::all()))->toContain('blade-ui:install');
+    expect(array_keys(Artisan::all()))->toContain('mavix-ui:install');
 });
 
 it('does not expose the demo page unless it is enabled', function () {
-    expect(Route::has('blade-ui.demo'))->toBeFalse();
+    expect(Route::has('mavix-ui.demo'))->toBeFalse();
 });

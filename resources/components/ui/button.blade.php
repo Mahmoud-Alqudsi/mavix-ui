@@ -79,9 +79,9 @@
 
 <{{ $tag }} {{ $attributes->merge($tagAttributes)->twClass([$base, $variantClass, $sizeClass, 'w-full' => $block]) }}>
     @if ($loading)
-        <x-blade-ui::ui.spinner :size="$spinnerSize" />
+        <x-mavix-ui::ui.spinner :size="$spinnerSize" />
     @elseif ($loadingWhen)
-        <x-blade-ui::ui.spinner :size="$spinnerSize" x-show="{{ $loadingWhen }}" x-cloak />
+        <x-mavix-ui::ui.spinner :size="$spinnerSize" x-show="{{ $loadingWhen }}" x-cloak />
     @endif
 
     @if ($hasLeft)

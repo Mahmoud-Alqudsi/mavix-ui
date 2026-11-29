@@ -1,6 +1,6 @@
 <?php
 
-namespace BladeUi\Support;
+namespace MavixUi\Support;
 
 /**
  * Merges CSS class lists and resolves conflicts between them.
@@ -8,7 +8,7 @@ namespace BladeUi\Support;
  * Component classes are passed first and caller classes last, so later classes win.
  * You can swap the implementation by binding this interface in the Laravel container:
  *
- *     $this->app->singleton(\BladeUi\Support\ClassMerger::class, MyMerger::class);
+ *     $this->app->singleton(\MavixUi\Support\ClassMerger::class, MyMerger::class);
  */
 interface ClassMerger
 {

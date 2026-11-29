@@ -1,9 +1,9 @@
 {
-    "name": "mahmoud-alqudsi/blade-ui",
+    "name": "mahmoud-alqudsi/mavix-ui",
     "description": "Production-ready Blade components for Laravel 13 with Tailwind CSS v4, Alpine.js, RTL, dark mode, and accessibility support.",
     "type": "library",
     "license": "MIT",
-    "homepage": "https://github.com/Mahmoud-Alqudsi/blade-ui",
+    "homepage": "https://github.com/Mahmoud-Alqudsi/mavix-ui",
     "authors": [
         {
             "name": "Mahmoud Al-Qudsi",
@@ -11,8 +11,8 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/Mahmoud-Alqudsi/blade-ui/issues",
-        "source": "https://github.com/Mahmoud-Alqudsi/blade-ui"
+        "issues": "https://github.com/Mahmoud-Alqudsi/mavix-ui/issues",
+        "source": "https://github.com/Mahmoud-Alqudsi/mavix-ui"
     },
     "keywords": [
         "laravel",
@@ -42,25 +42,25 @@
     },
     "autoload": {
         "psr-4": {
-            "BladeUi\\": "src/"
+            "MavixUi\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "BladeUi\\Tests\\": "tests/"
+            "MavixUi\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "BladeUi\\BladeUiServiceProvider"
+                "MavixUi\\MavixUiServiceProvider"
             ]
         }
     },
     "scripts": {
         "test": "pest",
         "fixtures": [
-            "@putenv BLADE_UI_FIXTURES=1",
+            "@putenv MAVIX_UI_FIXTURES=1",
             "pest tests/Feature/Browser/FixturesTest.php"
         ]
     },

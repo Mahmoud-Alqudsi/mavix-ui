@@ -1,8 +1,8 @@
 <?php
 
-use BladeUi\Support\ClassMerger;
-use BladeUi\Support\PassthroughMerger;
-use BladeUi\Support\TailwindClassMerger;
+use MavixUi\Support\ClassMerger;
+use MavixUi\Support\PassthroughMerger;
+use MavixUi\Support\TailwindClassMerger;
 
 $installed = TailwindClassMerger::isInstalled();
 
@@ -30,11 +30,11 @@ it('sends component classes first and caller classes last to the merger', functi
     expect($spy->calls)->toHaveCount(1)
         ->and($spy->calls[0][1])->toBe('mt-4')
         ->and($spy->calls[0][0])->toContain('rounded-full')
-        ->and(bladeUiClassTokens($html))->toBe(['from-spy']);
+        ->and(mavixUiClassTokens($html))->toBe(['from-spy']);
 });
 
 it('works without caller classes', function () {
-    $tokens = bladeUiClassTokens((string) $this->blade('<x-ui.badge>x</x-ui.badge>'));
+    $tokens = mavixUiClassTokens((string) $this->blade('<x-ui.badge>x</x-ui.badge>'));
 
     expect($tokens)->toContain('rounded-full', 'inline-flex');
 });
@@ -42,7 +42,7 @@ it('works without caller classes', function () {
 it('keeps both lists, in order, when nothing is merged', function () {
     app()->instance(ClassMerger::class, new PassthroughMerger);
 
-    $tokens = bladeUiClassTokens((string) $this->blade('<x-ui.button class="mt-4 bg-red-500">x</x-ui.button>'));
+    $tokens = mavixUiClassTokens((string) $this->blade('<x-ui.button class="mt-4 bg-red-500">x</x-ui.button>'));
 
     expect($tokens)->toContain('bg-brand-600', 'bg-red-500', 'mt-4')
         ->and(array_search('bg-red-500', $tokens))->toBeGreaterThan(array_search('bg-brand-600', $tokens));
@@ -57,7 +57,7 @@ it('joins classes without touching attributes other than class', function () {
 });
 
 it('lets caller classes beat conflicting component defaults', function () {
-    $tokens = bladeUiClassTokens((string) $this->blade('<x-ui.button class="bg-red-500 px-8">x</x-ui.button>'));
+    $tokens = mavixUiClassTokens((string) $this->blade('<x-ui.button class="bg-red-500 px-8">x</x-ui.button>'));
 
     expect($tokens)->toContain('bg-red-500', 'px-8', 'hover:bg-brand-700')
         ->not->toContain('bg-brand-600')
@@ -65,20 +65,20 @@ it('lets caller classes beat conflicting component defaults', function () {
 })->skip(! $installed, 'Requires stamat/tailwind-merge-php');
 
 it('keeps classes that do not conflict', function () {
-    $tokens = bladeUiClassTokens((string) $this->blade('<x-ui.button class="mt-4 shadow-lg">x</x-ui.button>'));
+    $tokens = mavixUiClassTokens((string) $this->blade('<x-ui.button class="mt-4 shadow-lg">x</x-ui.button>'));
 
     expect($tokens)->toContain('mt-4', 'shadow-lg', 'rounded-lg', 'inline-flex', 'dark:focus-visible:ring-offset-slate-900');
 })->skip(! $installed, 'Requires stamat/tailwind-merge-php');
 
 it('resolves conflicts between the component own default classes', function () {
-    $tokens = bladeUiClassTokens((string) $this->blade('<x-ui.button variant="success">x</x-ui.button>'));
+    $tokens = mavixUiClassTokens((string) $this->blade('<x-ui.button variant="success">x</x-ui.button>'));
 
     expect($tokens)->toContain('focus-visible:ring-emerald-500')
         ->not->toContain('focus-visible:ring-brand-500');
 })->skip(! $installed, 'Requires stamat/tailwind-merge-php');
 
 it('merges v4 utilities on form fields', function () {
-    $tokens = bladeUiClassTokens((string) $this->blade('<x-forms.input name="q" class="rounded-full shadow-lg" />'), 'input');
+    $tokens = mavixUiClassTokens((string) $this->blade('<x-forms.input name="q" class="rounded-full shadow-lg" />'), 'input');
 
     expect($tokens)->toContain('rounded-full', 'shadow-lg')
         ->not->toContain('rounded-lg')

@@ -22,7 +22,7 @@ $componentSources = function () use ($root): array {
 it('never references sibling components through public names', function () use ($componentSources) {
     foreach ($componentSources() as $path => $source) {
         expect(preg_match('~</?x-(ui|forms|layouts)\.~', $source))
-            ->toBe(0, basename($path).' references a sibling component by its public name; use <x-blade-ui::ui.icon> or similar instead.');
+            ->toBe(0, basename($path).' references a sibling component by its public name; use <x-mavix-ui::ui.icon> or similar instead.');
     }
 });
 

@@ -1,14 +1,14 @@
 # Changelog
 
-Notable changes to Blade UI are documented here.
+Notable changes to Mavix UI are documented here.
 
 ## 1.1.0
 
-- **Localization (i18n):** Moved all default UI strings to translation files (`ar` and `en`) under `blade-ui::messages`, following the application locale with fallback to `fallback_locale`.
-- Added the `blade-ui-lang` publish tag for customizing translations or adding new locales.
-- **Configurable component prefix:** Setting `BLADE_UI_PREFIX=bui` (or `'prefix' => 'bui'` in `config/blade-ui.php`) registers components as `<x-bui::button>` and `<x-bui::ui.button>` using explicit aliases, leaving unprefixed names (`<x-ui.button>`, `<x-button>`) available to the host application.
-- **Isolated internal references:** Package components reference one another through a fixed private namespace (`<x-blade-ui::ui.icon>`), preventing host application components or prefix settings from shadowing internal dependencies.
-- **Optional Tailwind CSS v4 class merging:** When `stamat/tailwind-merge-php` is installed, conflicting utility classes passed via `class` are resolved in favor of the caller, and conflicting default component classes produce deterministic output. Controlled via `merge_classes` (`'auto'`, `true`, `false`) and a swappable `BladeUi\Support\ClassMerger` contract.
+- **Localization (i18n):** Moved all default UI strings to translation files (`ar` and `en`) under `mavix-ui::messages`, following the application locale with fallback to `fallback_locale`.
+- Added the `mavix-ui-lang` publish tag for customizing translations or adding new locales.
+- **Configurable component prefix:** Setting `MAVIX_UI_PREFIX=mui` (or `'prefix' => 'mui'` in `config/mavix-ui.php`) registers components as `<x-mui::button>` and `<x-mui::ui.button>` using explicit aliases, leaving unprefixed names (`<x-ui.button>`, `<x-button>`) available to the host application.
+- **Isolated internal references:** Package components reference one another through a fixed private namespace (`<x-mavix-ui::ui.icon>`), preventing host application components or prefix settings from shadowing internal dependencies.
+- **Optional Tailwind CSS v4 class merging:** When `stamat/tailwind-merge-php` is installed, conflicting utility classes passed via `class` are resolved in favor of the caller, and conflicting default component classes produce deterministic output. Controlled via `merge_classes` (`'auto'`, `true`, `false`) and a swappable `MavixUi\Support\ClassMerger` contract.
 - Added the `$attributes->twClass([...])` macro across all components in place of `->class([...])` (behaves identically to `->class([...])` when the merge package is not installed).
 - Updated the live component demo page (`/components-demo`) to rewrite component tags to the configured prefix automatically at render time.
 - **Accessibility improvements:**
@@ -26,4 +26,4 @@ Notable changes to Blade UI are documented here.
 
 - Initial release with 26 UI components, 11 form components, and the `layouts/guest` layout.
 - Added RTL, dark mode, accessibility, and Livewire support.
-- Added the `blade-ui:install` command, publishable package files, and a component demo page.
+- Added the `mavix-ui:install` command, publishable package files, and a component demo page.

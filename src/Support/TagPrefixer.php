@@ -1,6 +1,6 @@
 <?php
 
-namespace BladeUi\Support;
+namespace MavixUi\Support;
 
 use InvalidArgumentException;
 
@@ -22,7 +22,7 @@ final class TagPrefixer
 
         if (! is_string($prefix) || ! preg_match('/^[a-z][a-z0-9-]*$/i', $prefix)) {
             throw new InvalidArgumentException(
-                'Invalid blade-ui.prefix value: it must start with a letter and contain only letters, numbers, and hyphens (e.g. "bui").'
+                'Invalid mavix-ui.prefix value: it must start with a letter and contain only letters, numbers, and hyphens (e.g. "mui").'
             );
         }
 
@@ -30,7 +30,7 @@ final class TagPrefixer
     }
 
     /**
-     * Rewrites default component tags (<x-ui.button>) to prefixed tags (<x-bui::ui.button>).
+     * Rewrites default component tags (<x-ui.button>) to prefixed tags (<x-mui::ui.button>).
      * Slot tags (<x-slot:...>) are left untouched.
      */
     public static function rewrite(string $blade, mixed $prefix): string

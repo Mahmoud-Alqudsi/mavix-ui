@@ -1,11 +1,11 @@
 <?php
 
-use BladeUi\Tests\TestCase;
+use MavixUi\Tests\TestCase;
 
 pest()->extend(TestCase::class)->in('Feature');
 
 /** Extract class tokens from the first element (or the first element of the given tag) in rendered HTML. */
-function bladeUiClassTokens(string $html, ?string $tag = null): array
+function mavixUiClassTokens(string $html, ?string $tag = null): array
 {
     $pattern = $tag === null
         ? '/class="([^"]*)"/'

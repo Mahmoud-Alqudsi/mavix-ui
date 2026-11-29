@@ -13,8 +13,8 @@
 @props(['steps' => [], 'current' => 1, 'label' => null, 'completedLabel' => null])
 
 @php
-    $label ??= __('blade-ui::messages.steps');
-    $completedLabel ??= __('blade-ui::messages.completed');
+    $label ??= __('mavix-ui::messages.steps');
+    $completedLabel ??= __('mavix-ui::messages.completed');
 @endphp
 
 @php
@@ -39,7 +39,7 @@
                         'border-2 border-slate-300 text-slate-500 dark:border-slate-700 dark:text-slate-400' => $state === 'upcoming',
                     ])>
                         @if ($state === 'complete')
-                            <x-blade-ui::ui.icon name="check" size="size-5" stroke="2.5" />
+                            <x-mavix-ui::ui.icon name="check" size="size-5" stroke="2.5" />
                             <span class="sr-only">{{ $completedLabel }}</span>
                         @else
                             {{ $number }}

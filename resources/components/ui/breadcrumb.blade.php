@@ -12,7 +12,7 @@
 @props(['items' => [], 'label' => null])
 
 @php
-    $label ??= __('blade-ui::messages.breadcrumb');
+    $label ??= __('mavix-ui::messages.breadcrumb');
 @endphp
 
 <nav aria-label="{{ $label }}" {{ $attributes }}>
@@ -30,7 +30,7 @@
                 @endif
 
                 @unless ($loop->last)
-                    <x-blade-ui::ui.icon name="chevron-right" size="size-4" class="rtl:rotate-180" />
+                    <x-mavix-ui::ui.icon name="chevron-right" size="size-4" class="rtl:rotate-180" />
                 @endunless
             </li>
         @endforeach

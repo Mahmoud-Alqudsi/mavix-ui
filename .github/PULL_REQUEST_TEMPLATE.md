@@ -15,7 +15,7 @@
 - [ ] Classes use logical (RTL-safe) utilities and include `dark:` variants
 - [ ] For interactive components: added a fixture page, Playwright spec, and axe scenario (`npm run browser`)
 - [ ] Changed colors? `npm run audit:contrast` passes
-- [ ] Used `->twClass(` and private internal references `<x-blade-ui::…>` (enforced by tests)
+- [ ] Used `->twClass(` and private internal references `<x-mavix-ui::…>` (enforced by tests)
 - [ ] No hard-coded UI strings: added keys to both `lang/ar` and `lang/en`
 - [ ] Added the English header comment (props and usage example) at the top of the file
 - [ ] Updated `CHANGELOG.md` (and `README.md` when adding a component)
