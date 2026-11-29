@@ -7,7 +7,7 @@ const P = {
     slate: { 50: [.984, .003, 247.858], 100: [.968, .007, 247.896], 200: [.929, .013, 255.508], 300: [.869, .022, 252.894], 400: [.704, .04, 256.788], 500: [.554, .046, 257.417], 600: [.446, .043, 257.281], 700: [.372, .044, 257.287], 800: [.279, .041, 260.031], 900: [.208, .042, 265.755] },
     emerald: { 50: [.979, .021, 166.113], 100: [.95, .052, 163.051], 300: [.845, .143, 164.978], 400: [.765, .177, 163.223], 500: [.696, .17, 162.48], 600: [.596, .145, 163.225], 700: [.508, .118, 165.612], 800: [.432, .095, 166.913], 900: [.378, .077, 168.94] },
     red: { 50: [.971, .013, 17.38], 100: [.936, .032, 17.717], 300: [.808, .114, 19.571], 400: [.704, .191, 22.216], 500: [.637, .237, 25.331], 600: [.577, .245, 27.325], 700: [.505, .213, 27.518], 800: [.444, .177, 26.899], 900: [.396, .141, 25.723] },
-    amber: { 50: [.987, .022, 95.277], 100: [.962, .059, 95.617], 300: [.879, .169, 91.605], 500: [.769, .188, 70.08], 600: [.666, .179, 58.318], 700: [.555, .163, 48.4], 800: [.473, .137, 46.201], 900: [.414, .112, 45.904] },
+    amber: { 50: [.987, .022, 95.277], 100: [.962, .059, 95.617], 300: [.879, .169, 91.605], 400: [.828, .189, 84.429], 500: [.769, .188, 70.08], 600: [.666, .179, 58.318], 700: [.555, .163, 48.4], 800: [.473, .137, 46.201], 900: [.414, .112, 45.904] },
     sky: { 50: [.977, .013, 236.62], 100: [.951, .026, 236.824], 300: [.828, .111, 230.318], 500: [.685, .169, 237.323], 600: [.588, .158, 241.966], 700: [.5, .134, 242.749], 900: [.391, .09, 240.876] },
 };
 const BRAND = { 50: '#eff6ff', 100: '#dbeafe', 300: '#93c5fd', 400: '#60a5fa', 500: '#3b82f6', 600: '#2563eb', 700: '#1d4ed8' };
@@ -68,6 +68,17 @@ const TEXT = [
     ['avatar initials', 'brand-700', 'brand-100', LIGHT], ['avatar initials (dark)', 'brand-300', 'brand-500/20', DARK],
     ['tooltip', 'white', 'slate-900', LIGHT], ['tooltip (dark)', 'white', 'slate-700', DARK],
     ['dropdown danger item', 'red-600', 'white', LIGHT], ['dropdown danger (dark)', 'red-400', 'slate-900', DARK],
+    ['sidebar link', 'slate-700', 'white', LIGHT], ['sidebar link (dark)', 'slate-300', 'slate-900', DARK],
+    ['skip link', 'brand-700', 'white', LIGHT], ['skip link (dark)', 'brand-300', 'slate-900', DARK],
+    ['selected row text', 'slate-700', 'brand-50', LIGHT], ['selected row text (dark)', 'slate-200', 'brand-500/10', DARK],
+    ['palette group header', 'slate-600', 'white', LIGHT], ['palette group header (dark)', 'slate-300', 'slate-900', DARK],
+    ['palette kbd hint', 'slate-600', 'slate-100', LIGHT], ['palette kbd hint (dark)', 'slate-300', 'slate-800', DARK],
+    ['palette option', 'slate-700', 'white', LIGHT], ['palette option (dark)', 'slate-200', 'slate-900', DARK],
+    ['tag chip', 'brand-700', 'brand-50', LIGHT], ['tag chip (dark)', 'brand-300', 'brand-500/10', DARK],
+    ['avatar group counter', 'slate-700', 'slate-100', LIGHT], ['avatar group counter (dark)', 'slate-200', 'slate-800', DARK],
+    ['timeline time', 'slate-500', 'white', LIGHT], ['timeline time (dark)', 'slate-400', 'slate-900', DARK],
+    ['timeline description', 'slate-600', 'white', LIGHT], ['timeline description (dark)', 'slate-300', 'slate-900', DARK],
+    ['popover text', 'slate-700', 'white', LIGHT], ['popover text (dark)', 'slate-200', 'slate-900', DARK],
 ];
 
 const NON_TEXT = [
@@ -77,6 +88,14 @@ const NON_TEXT = [
     ['progress warning (dark)', 'amber-500', 'slate-800', DARK], ['progress danger (dark)', 'red-500', 'slate-800', DARK],
     ['alert icon success', 'emerald-600', 'emerald-50', LIGHT], ['alert icon warning', 'amber-600', 'amber-50', LIGHT], ['alert icon info', 'sky-600', 'sky-50', LIGHT],
     ['focus ring', 'brand-500', 'white', LIGHT], ['focus ring (dark)', 'brand-500', 'slate-900', DARK],
+    ['rating filled star', 'amber-600', 'white', LIGHT], ['rating filled star (dark)', 'amber-400', 'slate-900', DARK],
+    ['rating empty star', 'slate-500', 'white', LIGHT], ['rating empty star (dark)', 'slate-400', 'slate-900', DARK],
+    ['timeline dot brand', 'brand-700', 'brand-100', LIGHT], ['timeline dot success', 'emerald-700', 'emerald-100', LIGHT],
+    ['timeline dot warning', 'amber-800', 'amber-100', LIGHT], ['timeline dot danger', 'red-700', 'red-100', LIGHT],
+    ['timeline dot neutral', 'slate-600', 'slate-100', LIGHT],
+    ['timeline dot brand (dark)', 'brand-300', 'brand-500/20', DARK], ['timeline dot success (dark)', 'emerald-300', 'emerald-500/20', DARK],
+    ['timeline dot warning (dark)', 'amber-300', 'amber-500/20', DARK], ['timeline dot danger (dark)', 'red-300', 'red-500/20', DARK],
+    ['timeline dot neutral (dark)', 'slate-300', 'slate-800', DARK],
 ];
 
 // Documented design decision: input borders are lighter than 3:1 (see README -> Accessibility notes)

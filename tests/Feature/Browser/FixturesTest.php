@@ -16,7 +16,7 @@ use Illuminate\Support\ViewErrorBag;
 it('renders the browser fixture pages', function () {
     app()->setLocale('en');
 
-    $dist = dirname(__DIR__, 3).'/tests/Browser/dist';
+    $dist = dirname(__DIR__, 3) . '/tests/Browser/dist';
     @mkdir($dist, 0777, true);
 
     $errors = (new ViewErrorBag)->put('default', new MessageBag(['email' => ['The email address is invalid.']]));
@@ -134,6 +134,77 @@ it('renders the browser fixture pages', function () {
             </div>
             BLADE,
 
+
+        'data-table' => <<<'BLADE'
+            <x-ui.data-table name="users" selectable caption="Users" :per-page="5"
+                :columns="[
+                    ['key' => 'name', 'label' => 'Name', 'sortable' => true],
+                    ['key' => 'role', 'label' => 'Role', 'sortable' => true],
+                    ['key' => 'status', 'label' => 'Status', 'sortable' => true, 'type' => 'badge', 'variants' => ['Active' => 'success', 'Pending' => 'warning']],
+                    ['key' => 'score', 'label' => 'Score', 'sortable' => true, 'type' => 'number', 'align' => 'end'],
+                ]"
+                :rows="[
+                    ['id' => 1, 'name' => 'Olivia', 'role' => 'Admin', 'status' => 'Active', 'score' => 91],
+                    ['id' => 2, 'name' => 'Bob', 'role' => 'Editor', 'status' => 'Pending', 'score' => 75],
+                    ['id' => 3, 'name' => 'Mallory', 'role' => 'Viewer', 'status' => 'Active', 'score' => 73],
+                    ['id' => 4, 'name' => 'Alice', 'role' => 'Admin', 'status' => 'Active', 'score' => 90],
+                    ['id' => 5, 'name' => 'Judy', 'role' => 'Editor', 'status' => 'Active', 'score' => 88],
+                    ['id' => 6, 'name' => 'Carol', 'role' => 'Viewer', 'status' => 'Pending', 'score' => 60],
+                    ['id' => 7, 'name' => 'Niaj', 'role' => 'Viewer', 'status' => 'Active', 'score' => 59],
+                    ['id' => 8, 'name' => 'Dave', 'role' => 'Editor', 'status' => 'Active', 'score' => 82],
+                    ['id' => 9, 'name' => 'Grace', 'role' => 'Admin', 'status' => 'Active', 'score' => 95],
+                    ['id' => 10, 'name' => 'Erin', 'role' => 'Editor', 'status' => 'Pending', 'score' => 55],
+                    ['id' => 11, 'name' => 'Ivan', 'role' => 'Viewer', 'status' => 'Pending', 'score' => 48],
+                    ['id' => 12, 'name' => 'Frank', 'role' => 'Editor', 'status' => 'Active', 'score' => 70],
+                    ['id' => 13, 'name' => 'Heidi', 'role' => 'Viewer', 'status' => 'Active', 'score' => 66],
+                ]">
+                <x-slot:bulk><x-ui.button size="xs" variant="danger">Delete selected</x-ui.button></x-slot:bulk>
+                <x-slot:actions><a x-bind:href="'#user-' + row.id" class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400">View</a></x-slot:actions>
+            </x-ui.data-table>
+            <script>window.addEventListener('data-table-selection', (event) => { window.__selection = event.detail; });</script>
+            BLADE,
+
+        'form-controls' => <<<'BLADE'
+            <div class="space-y-8">
+                <x-forms.radio-group name="plan" label="Plan" value="free" :options="['free' => 'Free', 'pro' => 'Pro', 'team' => 'Team']" />
+                <x-forms.otp-input name="code" label="Verification code" />
+                <x-forms.tag-input name="tags" label="Tags" :value="['laravel']" :max="4" />
+                <x-forms.rating name="rating" label="Rate us" />
+                <x-forms.rating label="Average rating" :value="3" readonly />
+                <x-forms.range name="volume" label="Volume" :value="30" unit="%" />
+            </div>
+            <script>window.addEventListener('otp-complete', (event) => { window.__otp = event.detail; });</script>
+            BLADE,
+
+        'popover' => <<<'BLADE'
+            <div class="flex items-start justify-between gap-8">
+                <x-ui.popover>
+                    <x-slot:trigger><x-ui.button variant="outline">Details</x-ui.button></x-slot:trigger>
+                    <p>Popover body text</p>
+                    <x-forms.input name="note" label="Note" />
+                </x-ui.popover>
+
+                <x-ui.popover align="end">
+                    <x-slot:trigger><x-ui.button variant="outline">More</x-ui.button></x-slot:trigger>
+                    <p>Second popover</p>
+                </x-ui.popover>
+            </div>
+            <button type="button" id="outside" class="mt-48 block">Outside</button>
+            BLADE,
+
+        'command-palette' => <<<'BLADE'
+            <x-ui.button x-on:click="$dispatch('open-command-palette-main')">Open palette</x-ui.button>
+            <button type="button" id="outside" class="mt-8 block">Outside</button>
+            <x-ui.command-palette :items="[
+                ['label' => 'Profile', 'group' => 'Navigate', 'href' => '#profile', 'hint' => 'G P', 'keywords' => 'account user'],
+                ['label' => 'Settings', 'group' => 'Navigate', 'href' => '#settings'],
+                ['label' => 'Toggle theme', 'group' => 'Actions', 'event' => 'toggle-theme', 'keywords' => 'dark light'],
+                ['label' => 'Unsafe link', 'group' => 'Actions', 'href' => 'javascript:window.__pwned = true'],
+                ['label' => 'Logout', 'href' => '#logout'],
+            ]" />
+            <script>window.addEventListener('command-palette', (event) => { window.__palette = event.detail; });</script>
+            BLADE,
+
         'gallery' => <<<'BLADE'
             <div class="space-y-8">
                 <section class="flex flex-wrap items-center gap-2">
@@ -196,11 +267,11 @@ it('renders the browser fixture pages', function () {
             BLADE,
     ];
 
-    $page = fn (string $title, string $body) => '<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8">'
-        .'<meta name="viewport" content="width=device-width, initial-scale=1"><title>'.$title.'</title>'
-        .'<link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script></head>'
-        .'<body x-data class="min-h-screen bg-white p-6 text-slate-900 dark:bg-slate-950 dark:text-slate-100">'
-        .'<main class="mx-auto max-w-3xl">'.$body.'</main></body></html>';
+    $page = fn(string $title, string $body) => '<!DOCTYPE html><html lang="en" dir="ltr"><head><meta charset="utf-8">'
+        . '<meta name="viewport" content="width=device-width, initial-scale=1"><title>' . $title . '</title>'
+        . '<link rel="stylesheet" href="/app.css"><script defer src="/app.js"></script></head>'
+        . '<body x-data class="min-h-screen bg-white p-6 text-slate-900 dark:bg-slate-950 dark:text-slate-100">'
+        . '<main class="mx-auto max-w-3xl">' . $body . '</main></body></html>';
 
     foreach ($pages as $name => $template) {
         $html = Blade::render($template, ['errors' => $errors, 'paginator' => $paginator]);
@@ -212,4 +283,4 @@ it('renders the browser fixture pages', function () {
     }
 
     view()->share('errors', new ViewErrorBag);
-})->skip(! getenv('MAVIX_UI_FIXTURES'), 'Set MAVIX_UI_FIXTURES=1 (composer fixtures) to generate browser test fixture pages.');
+})->skip(!getenv('MAVIX_UI_FIXTURES'), 'Set MAVIX_UI_FIXTURES=1 (composer fixtures) to generate browser test fixture pages.');
