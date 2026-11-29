@@ -22,7 +22,7 @@ body:
     attributes:
       label: Versions
       description: Laravel / PHP / Tailwind / Alpine / package
-      placeholder: "Laravel 13.x, PHP 8.4, Tailwind 4.3, Alpine 3.x, mavix-ui 1.1.0"
+      placeholder: "Laravel 13.x, PHP 8.4, Tailwind 4.3, Alpine 3.x, mavix-ui 1.2.0"
     validations:
       required: true
   - type: dropdown

@@ -8,7 +8,7 @@
 |   showSummary : show a range summary (only for paginate())
 |   prevLabel, nextLabel, navLabel : translatable labels
 | Example: <x-ui.pagination :paginator="$users" />
-| To use it by default: Paginator::defaultView('vendor.pagination.brand') in AppServiceProvider.
+| To use it by default: enable pagination.default in config/mavix-ui.php, or pass 'mavix-ui::pagination' to ->links().
 --}}
 @props([
     'paginator',

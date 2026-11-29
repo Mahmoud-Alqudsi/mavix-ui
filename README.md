@@ -6,11 +6,12 @@
 
 > A collection of production-ready Blade components for Laravel 13, built with Tailwind CSS v4 and Alpine.js. Mavix UI includes RTL and dark mode support, accessible markup, localization, and components that work with Livewire.
 
-- **26 UI components in `ui/`**, **11 form components in `forms/`**, and a `layouts/guest` layout
+- **33 UI components in `ui/`**, **16 form components in `forms/`**, and **3 layouts in `layouts/`** (`base`, `guest`, `app`)
 - Components work immediately after installation without publishing any files
 - `mavix-ui:install` wires the package stylesheet into your CSS entry point
+- Server-side toast notifications via `redirect()->toast(...)` and `MavixUi\Support\Toast`
 - Built-in Arabic (`ar`) and English (`en`) translations, configurable component prefix, and optional Tailwind v4 class conflict merging
-- Optional publishing for components, configuration, translations, and views
+- Optional publishing for components, configuration, translations, views, auth pages, and a dashboard starter
 - Tested with Pest (Orchestra Testbench), Playwright, and axe-core
 
 ## Requirements
@@ -74,9 +75,26 @@ Component props, slots, and usage examples are documented in the header comments
 
 | Directory | Components |
 |---|---|
-| `ui/` | `spinner` `icon` `button` `badge` `alert` `avatar` `card` `dropdown` `dropdown-item` `modal` `drawer` `tabs` `tab-panel` `accordion` `accordion-item` `tooltip` `toast` `breadcrumb` `table` `pagination` `progress` `skeleton` `empty-state` `stat-card` `steps` `theme-toggle` |
-| `forms/` | `label` `input` `password` `select` `textarea` `checkbox` `radio` `switch` `file` `combobox` `date-picker` |
-| `layouts/` | `guest` |
+| `ui/` | `spinner` `icon` `button` `badge` `alert` `avatar` `avatar-group` `card` `dropdown` `dropdown-item` `popover` `modal` `drawer` `command-palette` `tabs` `tab-panel` `accordion` `accordion-item` `tooltip` `toast` `breadcrumb` `sidebar-link` `table` `data-table` `pagination` `progress` `skeleton` `empty-state` `stat-card` `steps` `timeline` `timeline-item` `theme-toggle` |
+| `forms/` | `label` `input` `password` `select` `textarea` `checkbox` `radio` `radio-group` `switch` `file` `combobox` `date-picker` `otp-input` `tag-input` `rating` `range` |
+| `layouts/` | `base` `guest` `app` |
+
+### Layouts
+
+- **`layouts/base`** — shared HTML document shell that sets `lang`/`dir` from `app()->getLocale()` and `rtl_locales`, initializes dark mode before paint, loads fonts and `@vite` entries, and renders `<x-ui.toast />`.
+- **`layouts/guest`** — public/auth layout built on `layouts/base` with a theme toggle and centered content slot.
+- **`layouts/app`** — dashboard shell built on `layouts/base` featuring a collapsible desktop sidebar (state saved in `localStorage` under `mavix-ui.sidebar`), a focus-trapped mobile drawer, a skip-to-content link, and `brand`, `sidebar`, `sidebar-footer`, `header`, and `topbar` slots (pair with `<x-ui.sidebar-link>`).
+
+### Server-side toast notifications
+
+Because `<x-ui.toast />` is included in all package layouts, you can flash notifications directly from controllers before redirecting:
+
+```php
+return redirect()->route('users.index')->toast('User saved.');
+return back()->toast('Unable to delete record.', 'danger', title: 'Error', duration: 8000);
+```
+
+You can also queue toasts anywhere in a request via `MavixUi\Support\Toast` (`success`, `info`, `warning`, `danger`, `flash`) or plain `->with('toast', [...])`. Multiple toasts in the same request are preserved, and `duration: 0` creates a sticky toast that remains visible until dismissed.
 
 ## Localization (i18n)
 
@@ -92,7 +110,7 @@ To add a new language, create `lang/vendor/mavix-ui/fr/messages.php` (copy the `
 <x-ui.modal name="m" close-label="Dismiss">…</x-ui.modal>
 ```
 
-> Note: The `/components-demo` showcase page and the publishable login stub (`mavix-ui-login`) contain Arabic sample copy because they are starter templates meant to be customized.
+> Note: The `/components-demo` showcase page and the publishable starter stubs (`mavix-ui-login`, `mavix-ui-auth`, `mavix-ui-dashboard`) contain Arabic sample copy because they are starter templates meant to be customized.
 
 ## Component prefix (avoiding name collisions)
 
@@ -118,7 +136,7 @@ MAVIX_UI_PREFIX=mui
 grep -rlE '<x-(ui|forms|layouts)\.' resources/views | xargs sed -i -E 's#<(/?)x-(ui|forms|layouts)\.#<\1x-mui::\2.#g'
 ```
 
-- The `/components-demo` route automatically rewrites its tags to your configured prefix at render time. The publishable login stub (`mavix-ui-login`) should be rewritten with the command above if you use a prefix.
+- The `/components-demo` route automatically rewrites its tags to your configured prefix at render time. Publishable starter stubs (`mavix-ui-login`, `mavix-ui-auth`, `mavix-ui-dashboard`) should be rewritten with the command above if you use a prefix.
 - A prefix must start with a letter and contain only letters, numbers, and hyphens; otherwise, booting fails early with a clear exception.
 
 ## Class merging (Tailwind Merge)
@@ -162,15 +180,17 @@ php artisan vendor:publish --tag=mavix-ui-lang         # lang/vendor/mavix-ui
 php artisan vendor:publish --tag=mavix-ui-components   # copy components to resources/views/components
 php artisan vendor:publish --tag=mavix-ui-views        # demo and pagination views
 php artisan vendor:publish --tag=mavix-ui-login        # sign-in page stub in resources/views/auth/login.blade.php
+php artisan vendor:publish --tag=mavix-ui-auth         # all auth stubs (login, register, forgot/reset password)
+php artisan vendor:publish --tag=mavix-ui-dashboard    # dashboard example in resources/views/dashboard.blade.php
 ```
 
 Options in `config/mavix-ui.php`:
 
 | Option | Purpose |
 |---|---|
-| `vite` | Vite entry points loaded by the `layouts/guest` component |
+| `vite` | Vite entry points loaded by `layouts/base` (`guest` and `app`) |
 | `font_url` | External font stylesheet URL (`null` to disable) |
-| `rtl_locales` | Locales rendered with `dir="rtl"` by the guest layout |
+| `rtl_locales` | Locales rendered with `dir="rtl"` by `layouts/base` (`guest` and `app`) |
 | `pagination.default` | When `true`, `->links()` uses the package pagination component across the application |
 | `prefix` | Component tag prefix (`null` by default); see [Component prefix](#component-prefix-avoiding-name-collisions) |
 | `merge_classes` | `'auto'`, `true`, or `false`; see [Class merging](#class-merging-tailwind-merge) |
@@ -189,7 +209,7 @@ composer install
 composer test
 ```
 
-The Pest test suite covers component rendering, RTL logical utilities, localization, the service provider, component prefixing, class merging, the install command, and the demo route.
+The Pest test suite covers component rendering, layouts, server-side toasts, RTL logical utilities, localization, the service provider, component prefixing, class merging, the install command, publishable stubs, and the demo route.
 
 ### Browser tests (Playwright + axe-core)
 
@@ -201,7 +221,7 @@ npx playwright install chromium
 npm run browser        # composer fixtures -> build CSS/JS -> playwright test
 ```
 
-The browser suite verifies focus trapping and scroll locking in modals and drawers, keyboard arrow navigation in dropdowns and tabs (including RTL reversal), combobox filtering and selection, date-picker min/max bounds, logical edge placement for drawers and toasts, and **axe-core** (WCAG 2.1 A/AA) scans across four modes (LTR/RTL × light/dark) including open interactive states.
+The browser suite verifies focus trapping and scroll locking in modals, drawers, command palettes, and the mobile dashboard sidebar; keyboard navigation across dropdowns, popovers, tabs (including RTL reversal), comboboxes, data tables, OTP inputs, tag inputs, and ratings; date-picker min/max bounds; server-flashed and sticky toasts; logical edge placement; and **axe-core** (WCAG 2.1 A/AA) scans across four modes (LTR/RTL × light/dark) including open interactive states.
 
 ### Contrast audit
 
@@ -245,7 +265,7 @@ Use `"symlink": false` so Tailwind CSS v4 source scanning picks up the package t
 
 - **Components render without styles:** Verify that `mavix-ui.css` is imported in `app.css` after `@import "tailwindcss";`. If Tailwind does not pick up the component classes, add `@source '../../vendor/mahmoud-alqudsi/mavix-ui/resources';` to `app.css`.
 - **Modals or menus do not trap focus:** Ensure `@alpinejs/focus` is installed and registered before `Alpine.start()`.
-- **Dark mode does not apply:** Dark mode relies on the `dark` class on `<html>`. The `layouts/guest` component initializes it automatically; for custom layouts, copy the theme initialization script from `resources/components/layouts/guest.blade.php`.
+- **Dark mode does not apply:** Dark mode relies on the `dark` class on `<html>`. The `layouts/base` component (used by `layouts/guest` and `layouts/app`) initializes it automatically; for custom layouts, copy the theme initialization script from `resources/components/layouts/base.blade.php`.
 
 ## Contributing
 

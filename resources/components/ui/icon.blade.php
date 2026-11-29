@@ -5,8 +5,9 @@
 | Props:
 |   name   : mail | lock | eye | eye-slash | check-circle | exclamation-triangle |
 |            exclamation-circle | information-circle | x-mark | chevron-down | chevron-left |
-|            chevron-right | plus | inbox | arrow-up-tray | arrow-up | arrow-down | check |
-|            calendar | magnifying-glass | sun | moon | user
+|            chevron-right | chevron-double-left | chevron-double-right | chevron-up-down |
+|            plus | inbox | arrow-up-tray | arrow-up | arrow-down | check | calendar |
+|            magnifying-glass | bars-3 | star | home | clock | sun | moon | user
 |   size   : size classes (defaults to size-5); use this prop instead of class to avoid conflicts.
 | Example: <x-ui.icon name="mail" size="size-4" />
 --}}

@@ -13,7 +13,7 @@ composer test
 
 ## Component authoring guidelines
 
-- Keep each component in a single self-contained file under `resources/components/{ui,forms}`, starting with an English Blade comment documenting its **props**, **slots**, and **usage examples**.
+- Keep each component in a single self-contained file under `resources/components/{ui,forms,layouts}`, starting with an English Blade comment documenting its **props**, **slots**, and **usage examples**.
 - Place `@props` first, followed by an `@php` block for logic, and then the HTML markup.
 - **RTL support:** Use logical Tailwind utilities only (`ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`, `text-start`) and avoid physical utilities (`pl-*`, `pr-*`, `ml-*`, `mr-*`, `left-*`, `right-*`). Use `rtl:` modifiers when directional transforms or icons need mirroring.
 - **Dark mode:** Every color or surface utility should include an appropriate `dark:` counterpart.
@@ -51,7 +51,7 @@ We follow [Semantic Versioning](https://semver.org/):
 
 ```bash
 # Update CHANGELOG.md, then:
-git tag v1.1.0
+git tag v1.2.0
 git push origin main --tags
 ```
 

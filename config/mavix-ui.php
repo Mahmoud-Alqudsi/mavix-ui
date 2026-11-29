@@ -4,7 +4,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Vite assets loaded by the layouts/guest component
+    | Vite assets loaded by the layouts/base component (guest and app)
     |--------------------------------------------------------------------------
     */
     'vite' => ['resources/css/app.css', 'resources/js/app.js'],
