@@ -194,6 +194,18 @@ class MavixUiServiceProvider extends ServiceProvider
         $this->publishes([
             $this->root('stubs/login.blade.php') => resource_path('views/auth/login.blade.php'),
         ], 'mavix-ui-login');
+
+        // All authentication pages: login, register, forgot-password, reset-password.
+        $this->publishes([
+            $this->root('stubs/login.blade.php') => resource_path('views/auth/login.blade.php'),
+            $this->root('stubs/register.blade.php') => resource_path('views/auth/register.blade.php'),
+            $this->root('stubs/forgot-password.blade.php') => resource_path('views/auth/forgot-password.blade.php'),
+            $this->root('stubs/reset-password.blade.php') => resource_path('views/auth/reset-password.blade.php'),
+        ], 'mavix-ui-auth');
+
+        $this->publishes([
+            $this->root('stubs/dashboard.blade.php') => resource_path('views/dashboard.blade.php'),
+        ], 'mavix-ui-dashboard');
     }
 
     protected function root(string $path = ''): string

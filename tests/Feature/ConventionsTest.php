@@ -45,3 +45,23 @@ it('keeps component names unique across groups so flat prefixed names never coll
     expect($names)->not->toBeEmpty()
         ->and(array_diff_assoc($names, array_unique($names)))->toBe([]);
 });
+
+it('documents every component in a leading comment', function () use ($root) {
+    foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root.'/resources/components')) as $file) {
+        if ($file->isFile() && str_ends_with($file->getFilename(), '.blade.php')) {
+            expect(str_starts_with(ltrim(file_get_contents($file->getPathname())), '{{--'))
+                ->toBeTrue($file->getFilename().' must start with a documentation comment ({{-- --}}).');
+        }
+    }
+});
+
+it('publishes the auth pages and the dashboard example', function () use ($root) {
+    $auth = Illuminate\Support\ServiceProvider::pathsToPublish(MavixUi\MavixUiServiceProvider::class, 'mavix-ui-auth');
+    $dashboard = Illuminate\Support\ServiceProvider::pathsToPublish(MavixUi\MavixUiServiceProvider::class, 'mavix-ui-dashboard');
+
+    expect($auth)->toHaveCount(4)->and($dashboard)->toHaveCount(1);
+
+    foreach ([...array_keys($auth), ...array_keys($dashboard)] as $source) {
+        expect(file_exists($source))->toBeTrue("Source file does not exist: {$source}");
+    }
+});

@@ -71,6 +71,15 @@ class PrefixedComponentsTest extends TestCase
         $this->blade('<x-mui::stat-card label="Sales" value="5" icon="user" />')->assertSee('Sales');
     }
 
+    public function test_the_newer_components_resolve_with_the_prefix(): void
+    {
+        $this->blade('<x-mui::radio-group name="p" :options="[\'a\' => \'A\']" />')->assertSee('role="radiogroup"', false);
+        $this->blade('<x-mui::rating :value="2" readonly />')->assertSee('role="img"', false);
+        $this->blade('<x-mui::avatar-group :users="[[\'name\' => \'A B\']]" />')->assertSee('role="group"', false);
+        $this->blade('<x-mui::sidebar-link href="/x">X</x-mui::sidebar-link>')->assertSee('href="/x"', false);
+        $this->blade('<x-mui::data-table :columns="[[\'key\' => \'a\', \'label\' => \'A\']]" :rows="[[\'id\' => 1, \'a\' => \'v\']]" />')->assertSee('role="search"', false);
+    }
+
     public function test_the_pagination_view_works_with_a_prefix(): void
     {
         $paginator = new LengthAwarePaginator(collect(range(1, 10)), 50, 10, 2, ['path' => '/users']);

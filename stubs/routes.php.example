@@ -2,9 +2,15 @@
 
 // Add these routes to routes/web.php, or merge them with your authentication routes.
 
+use App\Models\User;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password as PasswordRule;
 
 Route::view('/components-demo', 'components-demo');
 
@@ -24,3 +30,70 @@ Route::post('/login', function (Request $request) {
 
     return back()->withErrors(['email' => 'بيانات الدخول غير صحيحة.'])->onlyInput('email');
 });
+
+// ===== Remaining authentication pages (publish templates: php artisan vendor:publish --tag=mavix-ui-auth) =====
+
+Route::get('/register', fn () => view('auth.register'))->name('register');
+
+Route::post('/register', function (Request $request) {
+    $data = $request->validate([
+        'name' => ['required', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+        'password' => ['required', 'confirmed', PasswordRule::min(8)],
+        'terms' => ['accepted'],
+    ]);
+
+    $user = User::create([
+        'name' => $data['name'],
+        'email' => $data['email'],
+        'password' => Hash::make($data['password']),
+    ]);
+
+    Auth::login($user);
+
+    return redirect('/dashboard')->toast('تم إنشاء حسابك بنجاح');   // server-side toast notification
+});
+
+Route::get('/forgot-password', fn () => view('auth.forgot-password'))->name('password.request');
+
+Route::post('/forgot-password', function (Request $request) {
+    $request->validate(['email' => ['required', 'email']]);
+
+    $status = Password::sendResetLink($request->only('email'));
+
+    return $status === Password::RESET_LINK_SENT
+        ? back()->with('status', __($status))
+        : back()->withInput($request->only('email'))->withErrors(['email' => __($status)]);
+})->name('password.email');
+
+Route::get('/reset-password/{token}', fn (Request $request, string $token) => view('auth.reset-password', [
+    'token' => $token,
+    'email' => $request->query('email'),
+]))->name('password.reset');
+
+Route::post('/reset-password', function (Request $request) {
+    $request->validate([
+        'token' => ['required'],
+        'email' => ['required', 'email'],
+        'password' => ['required', 'confirmed', PasswordRule::min(8)],
+    ]);
+
+    $status = Password::reset(
+        $request->only('email', 'password', 'password_confirmation', 'token'),
+        function ($user, string $password) {
+            $user->forceFill([
+                'password' => Hash::make($password),
+                'remember_token' => Str::random(60),
+            ])->save();
+
+            event(new PasswordReset($user));
+        }
+    );
+
+    return $status === Password::PASSWORD_RESET
+        ? redirect()->route('login')->toast(__($status))
+        : back()->withInput($request->only('email'))->withErrors(['email' => __($status)]);
+})->name('password.update');
+
+// Dashboard (publish example: php artisan vendor:publish --tag=mavix-ui-dashboard)
+Route::view('/dashboard', 'dashboard')->middleware('auth');

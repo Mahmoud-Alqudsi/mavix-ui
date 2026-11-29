@@ -179,6 +179,79 @@
                 </div>
             </div>
         </x-ui.card>
+
+        <x-ui.card>
+            <x-slot:header>جدول البيانات التفاعلي</x-slot:header>
+            <x-ui.data-table name="demo_users" selectable caption="مستخدمون تجريبيون" :per-page="5"
+                :columns="[
+                    ['key' => 'name', 'label' => 'الاسم', 'sortable' => true],
+                    ['key' => 'role', 'label' => 'الدور', 'sortable' => true],
+                    ['key' => 'status', 'label' => 'الحالة', 'sortable' => true, 'type' => 'badge', 'variants' => ['نشط' => 'success', 'معلّق' => 'warning']],
+                    ['key' => 'score', 'label' => 'النقاط', 'sortable' => true, 'type' => 'number', 'align' => 'end'],
+                ]"
+                :rows="[
+                    ['id' => 1, 'name' => 'سارة أحمد', 'role' => 'مدير', 'status' => 'نشط', 'score' => 920],
+                    ['id' => 2, 'name' => 'خالد علي', 'role' => 'محرر', 'status' => 'معلّق', 'score' => 410],
+                    ['id' => 3, 'name' => 'نورة سعد', 'role' => 'مشاهد', 'status' => 'نشط', 'score' => 655],
+                    ['id' => 4, 'name' => 'ياسر حسن', 'role' => 'محرر', 'status' => 'نشط', 'score' => 780],
+                    ['id' => 5, 'name' => 'ليلى مراد', 'role' => 'مشاهد', 'status' => 'معلّق', 'score' => 300],
+                    ['id' => 6, 'name' => 'عمر فاروق', 'role' => 'مدير', 'status' => 'نشط', 'score' => 870],
+                    ['id' => 7, 'name' => 'هدى كامل', 'role' => 'محرر', 'status' => 'نشط', 'score' => 520],
+                ]">
+                <x-slot:bulk><x-ui.button size="xs" variant="danger">حذف المحدد</x-ui.button></x-slot:bulk>
+                <x-slot:actions><a href="#" class="text-sm font-medium text-brand-600 hover:underline dark:text-brand-400">عرض</a></x-slot:actions>
+            </x-ui.data-table>
+        </x-ui.card>
+
+        <x-ui.card>
+            <x-slot:header>مكونات نماذج إضافية</x-slot:header>
+            <div class="grid gap-6 sm:grid-cols-2">
+                <x-forms.radio-group name="demo_plan" label="الخطة" value="pro"
+                    :options="['free' => 'مجانية', 'pro' => ['label' => 'احترافية', 'hint' => '9 دولارات شهريًا'], 'team' => 'فريق']" />
+                <x-forms.rating name="demo_rating" label="قيّم تجربتك" :value="4" />
+                <x-forms.otp-input name="demo_code" label="رمز التحقق" hint="أدخل الرمز المكوّن من 6 أرقام" />
+                <x-forms.range name="demo_volume" label="مستوى الصوت" :value="40" unit="%" />
+                <x-forms.tag-input name="demo_tags" label="الوسوم" :value="['لارافل', 'بلايد']" :max="6" wrapper-class="sm:col-span-2" />
+            </div>
+        </x-ui.card>
+
+        <x-ui.card>
+            <x-slot:header>نافذة عائمة ولوحة أوامر وخط زمني</x-slot:header>
+            <div class="space-y-6">
+                <div class="flex flex-wrap items-center gap-3">
+                    <x-ui.popover align="start">
+                        <x-slot:trigger><x-ui.button variant="outline" size="sm">تفاصيل</x-ui.button></x-slot:trigger>
+                        <p class="font-semibold text-slate-900 dark:text-slate-100">نافذة عائمة</p>
+                        <p class="mt-1">مناسبة لمحتوى حر مثل شرح قصير أو نموذج صغير.</p>
+                    </x-ui.popover>
+
+                    <x-ui.button variant="outline" size="sm" x-on:click="$dispatch('open-command-palette-main')">
+                        افتح لوحة الأوامر (Ctrl + K)
+                    </x-ui.button>
+
+                    <x-ui.avatar-group :max="3" :users="[['name' => 'سارة أحمد'], ['name' => 'خالد علي'], ['name' => 'نورة سعد'], ['name' => 'ياسر حسن'], ['name' => 'ليلى مراد']]" />
+                </div>
+
+                <x-ui.timeline>
+                    <x-ui.timeline-item title="تم إنشاء الطلب" time="منذ ساعة" variant="success" icon="check">وُثّق الدفع بنجاح.</x-ui.timeline-item>
+                    <x-ui.timeline-item title="قيد المراجعة" time="منذ 30 دقيقة" variant="warning" icon="clock">بانتظار موافقة المشرف.</x-ui.timeline-item>
+                    <x-ui.timeline-item title="تعليق جديد" time="الآن" variant="brand">أضاف خالد ملاحظة على الطلب.</x-ui.timeline-item>
+                </x-ui.timeline>
+            </div>
+        </x-ui.card>
+
+        <x-ui.command-palette :items="[
+            ['label' => 'الرئيسية', 'group' => 'تنقل', 'href' => '#', 'hint' => 'G H'],
+            ['label' => 'المستخدمون', 'group' => 'تنقل', 'href' => '#', 'keywords' => 'users members'],
+            ['label' => 'تبديل الوضع الداكن', 'group' => 'إجراءات', 'event' => 'toggle-theme', 'keywords' => 'dark light'],
+            ['label' => 'إشعار تجريبي', 'group' => 'إجراءات', 'event' => 'demo-toast'],
+        ]" />
+
+        <div x-data x-on:command-palette.window="
+            const action = $event.detail.item.event;
+            if (action === 'demo-toast') $dispatch('toast', { type: 'info', message: 'من لوحة الأوامر' });
+            if (action === 'toggle-theme') document.documentElement.classList.toggle('dark');
+        "></div>
     </div>
 
     <x-ui.modal name="confirm-delete" title="تأكيد الحذف">
