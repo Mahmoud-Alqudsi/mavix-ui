@@ -30,4 +30,11 @@ return [
     'clear' => 'Clear',
     'previous_month' => 'Previous month',
     'next_month' => 'Next month',
+
+    'open_menu' => 'Open menu',
+    'close_menu' => 'Close menu',
+    'collapse_sidebar' => 'Collapse sidebar',
+    'expand_sidebar' => 'Expand sidebar',
+    'main_navigation' => 'Main navigation',
+    'skip_to_content' => 'Skip to content',
 ];

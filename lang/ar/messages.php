@@ -30,4 +30,11 @@ return [
     'clear' => 'مسح',
     'previous_month' => 'الشهر السابق',
     'next_month' => 'الشهر التالي',
+
+    'open_menu' => 'فتح القائمة',
+    'close_menu' => 'إغلاق القائمة',
+    'collapse_sidebar' => 'طي القائمة الجانبية',
+    'expand_sidebar' => 'توسيع القائمة الجانبية',
+    'main_navigation' => 'التنقل الرئيسي',
+    'skip_to_content' => 'انتقل إلى المحتوى',
 ];
