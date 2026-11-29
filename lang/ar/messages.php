@@ -37,4 +37,11 @@ return [
     'expand_sidebar' => 'توسيع القائمة الجانبية',
     'main_navigation' => 'التنقل الرئيسي',
     'skip_to_content' => 'انتقل إلى المحتوى',
+    'otp_digit' => 'الرقم :index من :total',
+    'remove_tag' => 'إزالة :tag',
+    'tag_added' => 'تمت إضافة :tag',
+    'tag_removed' => 'تمت إزالة :tag',
+    'tag_placeholder' => 'أضف وسمًا واضغط Enter',
+    'rating_option' => ':value من :max',
+    'rating_value' => 'التقييم :value من :max',
 ];

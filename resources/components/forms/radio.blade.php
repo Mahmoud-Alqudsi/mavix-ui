@@ -2,7 +2,7 @@
 |--------------------------------------------------------------------------
 | forms/radio
 |--------------------------------------------------------------------------
-| Props: name, id, value, label (or use the slot), hint, checked, disabled
+| Props: name, id, value, label (or use the slot), hint, checked, disabled, showError
 | The checked state comes from old() after validation failure, or from the checked prop.
 | Example: <x-forms.radio name="plan" value="pro" label="Pro plan" />
 --}}
@@ -14,6 +14,7 @@
     'hint' => null,
     'checked' => false,
     'disabled' => false,
+    'showError' => true,
 ])
 
 @php
@@ -23,13 +24,14 @@
     $id ??= 'radio-'.\Illuminate\Support\Str::slug(((string) $key).' '.((string) $value), '-').'-'.\Illuminate\Support\Str::random(3);
 
     $hasError = $key && $errors->has($key);
+    $showsError = $hasError && $showError;
 
     $old = $key ? old($key) : null;
     $isChecked = ($key && session()->hasOldInput())
         ? (is_array($old) ? in_array((string) $value, array_map('strval', $old), true) : (string) $old === (string) $value)
         : (bool) $checked;
 
-    $describedBy = collect([$hasError ? "{$id}-error" : null, ($hint && ! $hasError) ? "{$id}-hint" : null])
+    $describedBy = collect([$showsError ? "{$id}-error" : null, ($hint && ! $showsError) ? "{$id}-hint" : null])
         ->filter()->implode(' ');
 @endphp
 
@@ -55,14 +57,14 @@
         @if ($label || $slot->isNotEmpty())
             <div class="text-sm">
                 <label for="{{ $id }}" class="font-medium text-slate-700 dark:text-slate-200">{{ $label ?? $slot }}</label>
-                @if ($hint && ! $hasError)
+                @if ($hint && ! $showsError)
                     <p id="{{ $id }}-hint" class="mt-0.5 text-slate-500 dark:text-slate-400">{{ $hint }}</p>
                 @endif
             </div>
         @endif
     </div>
 
-    @if ($key)
+    @if ($key && $showError)
         @error($key)
             <p id="{{ $id }}-error" class="mt-1.5 text-sm text-red-600 dark:text-red-400">{{ $message }}</p>
         @enderror

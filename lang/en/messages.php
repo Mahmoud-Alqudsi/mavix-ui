@@ -37,4 +37,11 @@ return [
     'expand_sidebar' => 'Expand sidebar',
     'main_navigation' => 'Main navigation',
     'skip_to_content' => 'Skip to content',
+    'otp_digit' => 'Digit :index of :total',
+    'remove_tag' => 'Remove :tag',
+    'tag_added' => 'Added :tag',
+    'tag_removed' => 'Removed :tag',
+    'tag_placeholder' => 'Add a tag and press Enter',
+    'rating_option' => ':value of :max',
+    'rating_value' => 'Rated :value out of :max',
 ];
