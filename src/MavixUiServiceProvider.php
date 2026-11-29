@@ -8,7 +8,9 @@ use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\View\ComponentAttributeBag;
+use MavixUi\Support\Toast;
 use MavixUi\Console\InstallCommand;
 use MavixUi\Support\ClassMerger;
 use MavixUi\Support\PassthroughMerger;
@@ -30,7 +32,7 @@ class MavixUiServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom($this->root('config/mavix-ui.php'), 'mavix-ui');
 
-        $this->app->singleton(ClassMerger::class, fn (Application $app) => $this->makeClassMerger($app));
+        $this->app->singleton(ClassMerger::class, fn(Application $app) => $this->makeClassMerger($app));
     }
 
     public function boot(): void
@@ -43,6 +45,7 @@ class MavixUiServiceProvider extends ServiceProvider
 
         $this->registerComponents();
         $this->registerClassMerging();
+        $this->registerToastMacro();
 
         if (config('mavix-ui.pagination.default')) {
             Paginator::defaultView('mavix-ui::pagination');
@@ -74,10 +77,10 @@ class MavixUiServiceProvider extends ServiceProvider
         $this->loadViewsFrom($root, self::COMPONENT_VIEWS);
 
         foreach ($this->discoverComponents($root) as ['group' => $group, 'name' => $name]) {
-            $view = self::COMPONENT_VIEWS."::{$group}.{$name}";
+            $view = self::COMPONENT_VIEWS . "::{$group}.{$name}";
 
             // Always register fixed internal references: <x-mavix-ui::ui.icon>
-            Blade::component($view, self::INTERNAL_NAMESPACE."::{$group}.{$name}");
+            Blade::component($view, self::INTERNAL_NAMESPACE . "::{$group}.{$name}");
 
             if ($prefix !== null) {
                 Blade::component($view, "{$prefix}::{$name}");
@@ -96,7 +99,7 @@ class MavixUiServiceProvider extends ServiceProvider
         $components = [];
 
         foreach (TagPrefixer::GROUPS as $group) {
-            foreach (glob($root.DIRECTORY_SEPARATOR.$group.DIRECTORY_SEPARATOR.'*.blade.php') ?: [] as $file) {
+            foreach (glob($root . DIRECTORY_SEPARATOR . $group . DIRECTORY_SEPARATOR . '*.blade.php') ?: [] as $file) {
                 $components[] = ['group' => $group, 'name' => basename($file, '.blade.php')];
             }
         }
@@ -132,6 +135,17 @@ class MavixUiServiceProvider extends ServiceProvider
         });
     }
 
+    /** Registers redirect()->toast('Saved') and ->toast('Failed', 'danger', title: 'Error'). */
+    protected function registerToastMacro(): void
+    {
+        RedirectResponse::macro('toast', function (string|array $toast, string $type = 'success', ?string $title = null, ?int $duration = null) {
+            /** @var RedirectResponse $this */
+            Toast::flash($toast, $type, $title, $duration);
+
+            return $this;
+        });
+    }
+
     protected function makeClassMerger(Application $app): ClassMerger
     {
         $useTailwind = TailwindClassMerger::shouldUse(
@@ -144,7 +158,7 @@ class MavixUiServiceProvider extends ServiceProvider
 
     protected function registerDemoRoute(): void
     {
-        if (! config('mavix-ui.demo.enabled') || $this->app->routesAreCached()) {
+        if (!config('mavix-ui.demo.enabled') || $this->app->routesAreCached()) {
             return;
         }
 
@@ -184,6 +198,6 @@ class MavixUiServiceProvider extends ServiceProvider
 
     protected function root(string $path = ''): string
     {
-        return dirname(__DIR__).($path === '' ? '' : DIRECTORY_SEPARATOR.$path);
+        return dirname(__DIR__) . ($path === '' ? '' : DIRECTORY_SEPARATOR . $path);
     }
 }

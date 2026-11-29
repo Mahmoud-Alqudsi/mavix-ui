@@ -2,7 +2,16 @@
 |--------------------------------------------------------------------------
 | ui/toast — toast notification container
 |--------------------------------------------------------------------------
-| Add <x-ui.toast /> once to the main layout, then dispatch notifications from anywhere:
+| Add <x-ui.toast /> once to the main layout (package layouts include it automatically), then:
+|
+| From the server (shown after redirect):
+|   return redirect()->route('users.index')->toast('Saved');
+|   return back()->toast('Unable to delete', 'danger', title: 'Error');
+|   return back()->with('toast', ['type' => 'success', 'message' => 'Done', 'duration' => 8000]);
+|   \MavixUi\Support\Toast::warning('…');
+| (duration in milliseconds; 0 = sticky, never auto-dismisses)
+|
+| From the browser (dispatch from anywhere):
 |   $dispatch('toast', { type: 'success', title: 'Saved', message: 'Your details were updated', duration: 5000 })
 |   Or from JavaScript: window.dispatchEvent(new CustomEvent('toast', { detail: { type: 'danger', message: '…' } }))
 | Types: info | success | warning | danger
@@ -15,6 +24,9 @@
 @endphp
 
 @php
+    // Session-flashed notifications sent from the server.
+    $flashed = \MavixUi\Support\Toast::normalize(session('toast'));
+
     $styles = [
         'info' => 'border-s-sky-500',
         'success' => 'border-s-emerald-500',
@@ -26,10 +38,14 @@
 <div x-data="{
          items: [],
          styles: @js($styles),
+         init() {
+             @js($flashed).forEach((toast) => this.add(toast));
+         },
          add(detail) {
              const id = Date.now() + Math.random();
+             const duration = detail.duration ?? 5000;
              this.items.push({ id, type: detail.type ?? 'info', title: detail.title ?? '', message: detail.message ?? '' });
-             setTimeout(() => this.remove(id), detail.duration ?? 5000);
+             if (duration > 0) setTimeout(() => this.remove(id), duration);
          },
          remove(id) { this.items = this.items.filter(item => item.id !== id); },
      }"
