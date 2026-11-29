@@ -44,4 +44,9 @@ return [
     'tag_placeholder' => 'Add a tag and press Enter',
     'rating_option' => ':value of :max',
     'rating_value' => 'Rated :value out of :max',
+    'command_palette' => 'Command palette',
+    'command_placeholder' => 'Type a command or search…',
+    'command_hint' => 'Use the arrow keys to move and Enter to run',
+    'avatar_group' => 'Team members',
+    'more_users' => ':count more',
 ];

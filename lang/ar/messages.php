@@ -44,4 +44,9 @@ return [
     'tag_placeholder' => 'أضف وسمًا واضغط Enter',
     'rating_option' => ':value من :max',
     'rating_value' => 'التقييم :value من :max',
+    'command_palette' => 'لوحة الأوامر',
+    'command_placeholder' => 'اكتب أمرًا أو ابحث…',
+    'command_hint' => 'استخدم الأسهم للتنقل وEnter للتنفيذ',
+    'avatar_group' => 'أعضاء الفريق',
+    'more_users' => ':count آخرين',
 ];
